@@ -108,6 +108,7 @@ Foreign Key: `order_id -> orders.order_id`
 
 ---
 
+
 ## 6. Events
 
 Grain: One row per customer behavioral event.
@@ -116,24 +117,68 @@ Grain: One row per customer behavioral event.
 |---|---|
 | event_id | Unique event identifier |
 | customer_id | Customer performing the action |
-| session_id | Website/app session identifier |
-| event_timestamp | When the event occurred |
-| event_type | Type of event |
-| product_id | Product associated with the event, when applicable |
-| device_type | Device used |
-| traffic_source | Source of the visitor |
+| session_id | Website or application session identifier |
+| event_timestamp | Timestamp of the customer interaction |
+| event_type | Type of behavioral event |
+| product_id | Associated product, when applicable |
+| device_type | Device used during the session |
+| traffic_source | Source of the website visitor |
+| order_id | Associated order for purchase events |
 
 Primary Key: `event_id`
 
 Foreign Keys:
 
 - `customer_id -> customers.customer_id`
-- `product_id -> products.product_id`
+- `product_id -> products.product_id` (nullable)
+- `order_id -> orders.order_id` (nullable)
 
-Example event types:
+### Supported Event Types
 
 - `page_view`
 - `product_view`
 - `add_to_cart`
 - `checkout_started`
 - `purchase`
+
+### Supported Device Types
+
+- mobile
+- desktop
+- tablet
+
+### Supported Traffic Sources
+
+- organic_search
+- direct
+- paid_search
+- social_media
+- email
+- referral
+
+### Business Rules
+
+- Every event belongs to a valid customer.
+- Every event belongs to a session.
+- Events follow the expected conversion funnel sequence.
+- Event timestamps are chronological within each session.
+- Product IDs are populated for product view and add-to-cart events.
+- Order IDs are populated only for purchase events.
+- Purchase events reference existing orders.
+- Customer, device, and traffic source remain consistent within a session.
+- Pending and cancelled orders do not generate purchase events.
+- Refunded orders retain their historical purchase events.
+- Each purchase session represents one product from the associated order.
+
+### Generated Dataset
+
+The initial synthetic dataset contains:
+
+- 5,000 customer sessions
+- 3,000 order-associated sessions
+- 2,000 additional browsing sessions
+- 18,060 behavioral events
+
+These events support conversion funnel analysis, cart
+abandonment analysis, customer engagement, and
+traffic-source performance reporting.
