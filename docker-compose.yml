@@ -1,0 +1,42 @@
+services:
+
+  airflow:
+
+    image: commerceflow-airflow:3.4.0
+
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.airflow
+
+    container_name: commerceflow-airflow
+
+    command: standalone
+
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "1"
+      AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: "1"
+      AIRFLOW__DAG_PROCESSOR__PARSING_PROCESSES: "1"
+      PYTHONPATH: /opt/commerceflow
+      GOOGLE_CLOUD_PROJECT: commerceflow-analytics
+      GOOGLE_APPLICATION_CREDENTIALS: /opt/credentials/adc.json
+
+    ports:
+      - "127.0.0.1:8081:8080"
+
+    volumes:
+      - airflow_home:/opt/airflow
+      - ./dags:/opt/airflow/dags:ro
+      - ./src:/opt/commerceflow/src:ro
+      - ./data:/opt/commerceflow/data
+
+      - type: bind
+        source: "${APPDATA}/gcloud/application_default_credentials.json"
+        target: /opt/credentials/adc.json
+        read_only: true
+        bind:
+          create_host_path: false
+
+volumes:
+  airflow_home:
