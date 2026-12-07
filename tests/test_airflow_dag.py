@@ -1,7 +1,10 @@
+import subprocess
 import unittest
 
 from datetime import timedelta
 from importlib.util import find_spec
+from pathlib import Path
+from unittest.mock import patch
 
 
 @unittest.skipUnless(
@@ -40,6 +43,7 @@ class TestCommerceFlowDAG(unittest.TestCase):
             "create_warehouse_tables",
             "load_warehouse",
             "verify_warehouse",
+            "build_dbt_models",
         }
 
         self.assertEqual(
@@ -62,7 +66,10 @@ class TestCommerceFlowDAG(unittest.TestCase):
             "load_warehouse": {
                 "verify_warehouse"
             },
-            "verify_warehouse": set(),
+            "verify_warehouse": {
+                "build_dbt_models"
+            },
+            "build_dbt_models": set(),
         }
 
         for task_id, downstream_tasks in (
@@ -107,6 +114,57 @@ class TestCommerceFlowDAG(unittest.TestCase):
                     task.retry_delay,
                     timedelta(minutes=1),
                 )
+
+    def test_dbt_build_command(self):
+
+        task = self.dag.get_task(
+            "build_dbt_models"
+        )
+
+        expected_command = [
+            "/home/airflow/dbt-venv/bin/dbt",
+            "build",
+            "--project-dir",
+            "/opt/commerceflow/dbt",
+            "--profiles-dir",
+            "/opt/commerceflow/dbt",
+        ]
+
+        with patch("subprocess.run") as mock_run:
+
+            task.python_callable()
+
+            mock_run.assert_called_once_with(
+                expected_command,
+                cwd=Path("/opt/commerceflow"),
+                check=True,
+            )
+
+    def test_dbt_failure_propagates(self):
+
+        task = self.dag.get_task(
+            "build_dbt_models"
+        )
+
+        with patch("subprocess.run") as mock_run:
+
+            mock_run.side_effect = (
+                subprocess.CalledProcessError(
+                    returncode=1,
+                    cmd=[
+                        "/home/airflow/dbt-venv/bin/dbt",
+                        "build",
+                    ],
+                )
+            )
+
+            with self.assertRaises(
+                subprocess.CalledProcessError
+            ):
+
+                task.python_callable()
+
+            mock_run.assert_called_once()
 
 
 if __name__ == "__main__":

@@ -1,7 +1,5 @@
 services:
-
   airflow:
-
     image: commerceflow-airflow:3.4.0
 
     build:
@@ -18,18 +16,29 @@ services:
       AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "1"
       AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: "1"
       AIRFLOW__DAG_PROCESSOR__PARSING_PROCESSES: "1"
+
       PYTHONPATH: /opt/commerceflow
+
       GOOGLE_CLOUD_PROJECT: commerceflow-analytics
       GOOGLE_APPLICATION_CREDENTIALS: /opt/credentials/adc.json
+
+      DBT_TARGET_PATH: /tmp/commerceflow-dbt/target
+      DBT_LOG_PATH: /tmp/commerceflow-dbt/logs
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
 
     ports:
       - "127.0.0.1:8081:8080"
 
     volumes:
       - airflow_home:/opt/airflow
+
       - ./dags:/opt/airflow/dags:ro
+
       - ./src:/opt/commerceflow/src:ro
+
       - ./data:/opt/commerceflow/data
+
+      - ./dbt:/opt/commerceflow/dbt:ro
 
       - type: bind
         source: "${APPDATA}/gcloud/application_default_credentials.json"

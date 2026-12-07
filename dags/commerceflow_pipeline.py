@@ -11,6 +11,10 @@ from airflow.sdk import dag, task
 
 PROJECT_ROOT = Path("/opt/commerceflow")
 
+DBT_EXECUTABLE = "/home/airflow/dbt-venv/bin/dbt"
+
+DBT_PROJECT_DIR = PROJECT_ROOT / "dbt"
+
 
 def run_python(*arguments: str) -> None:
 
@@ -24,8 +28,9 @@ def run_python(*arguments: str) -> None:
 @dag(
     dag_id="commerceflow_pipeline",
     description=(
-        "End-to-end CommerceFlow data ingestion "
-        "and BigQuery warehouse loading"
+        "End-to-end CommerceFlow ELT pipeline "
+        "with BigQuery warehouse loading, "
+        "dbt transformations and data quality testing"
     ),
     start_date=pendulum.datetime(
         2026, 12, 5,
@@ -44,12 +49,15 @@ def run_python(*arguments: str) -> None:
         "data-engineering",
         "bigquery",
         "elt",
+        "dbt",
     ],
 )
 def commerceflow_pipeline():
 
     @task
     def generate_source_data():
+
+        """Generate synthetic e-commerce source data."""
 
         run_python("src/generate_data.py")
 
@@ -59,6 +67,8 @@ def commerceflow_pipeline():
 
     @task
     def validate_source_data():
+
+        """Validate source data using schema-driven ingestion."""
 
         run_python(
             "-m",
@@ -70,6 +80,8 @@ def commerceflow_pipeline():
     @task
     def create_warehouse_tables():
 
+        """Ensure all required BigQuery raw tables exist."""
+
         run_python(
             "-m",
             "src.create_bigquery_tables",
@@ -78,6 +90,8 @@ def commerceflow_pipeline():
     @task
     def load_warehouse():
 
+        """Load validated source data into BigQuery."""
+
         run_python(
             "-m",
             "src.load_bigquery",
@@ -85,6 +99,8 @@ def commerceflow_pipeline():
 
     @task
     def verify_warehouse():
+
+        """Verify BigQuery row counts against source records."""
 
         from google.cloud import bigquery
 
@@ -146,12 +162,41 @@ def commerceflow_pipeline():
             f"{total_records:,} records"
         )
 
+    @task
+    def build_dbt_models():
+
+        """Build dbt models and execute data quality tests."""
+
+        print(
+            "Starting dbt transformation "
+            "and data quality testing..."
+        )
+
+        subprocess.run(
+            [
+                DBT_EXECUTABLE,
+                "build",
+                "--project-dir",
+                str(DBT_PROJECT_DIR),
+                "--profiles-dir",
+                str(DBT_PROJECT_DIR),
+            ],
+            cwd=PROJECT_ROOT,
+            check=True,
+        )
+
+        print(
+            "dbt transformations and "
+            "data quality tests completed successfully."
+        )
+
     (
         generate_source_data()
         >> validate_source_data()
         >> create_warehouse_tables()
         >> load_warehouse()
         >> verify_warehouse()
+        >> build_dbt_models()
     )
 
 

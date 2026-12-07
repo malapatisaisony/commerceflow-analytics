@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+.venv-dbt/
 venv/
 
 # Environment variables and secrets
@@ -35,3 +36,5 @@ dbt/profiles.yml
 # Operating system
 .DS_Store
 Thumbs.db
+# dbt local user metadata
+dbt/.user.yml

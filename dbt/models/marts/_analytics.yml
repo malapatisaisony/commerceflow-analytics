@@ -1,0 +1,154 @@
+version: 2
+
+models:
+
+  - name: mart_daily_sales
+    description: >
+      Daily business sales and payment metrics,
+      including dates without recorded activity.
+
+    columns:
+
+      - name: date_key
+        description: Unique calendar date key.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: calendar_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_product_performance
+    description: >
+      Historical product-level merchandise sales,
+      refunds, quantities and product rankings.
+
+    columns:
+
+      - name: product_id
+        description: Unique product identifier.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id
+
+      - name: product_name
+        data_tests:
+          - not_null
+
+      - name: category
+        data_tests:
+          - not_null
+
+  - name: mart_customer_analytics
+    description: >
+      Customer-level purchasing behavior, engagement,
+      repeat purchases and historical net collections.
+
+    columns:
+
+      - name: customer_id
+        description: Unique customer identifier.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: as_of_date
+        data_tests:
+          - not_null
+
+      - name: purchase_behavior_segment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - "Non-Purchasing Customer"
+                  - "One-Time Customer"
+                  - "Repeat Customer"
+
+  - name: mart_payment_performance
+    description: >
+      Payment transaction counts, collected amounts,
+      refunds and payment performance by date and method.
+
+    columns:
+
+      - name: payment_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: payment_date
+        data_tests:
+          - not_null
+
+      - name: payment_method
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - credit_card
+                  - debit_card
+                  - paypal
+                  - apple_pay
+                  - google_pay
+
+  - name: mart_conversion_funnel
+    description: >
+      Session-based conversion funnel, abandonment
+      and engagement metrics by date, device and traffic source.
+
+    columns:
+
+      - name: session_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: session_date
+        data_tests:
+          - not_null
+
+      - name: device_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - mobile
+                  - desktop
+                  - tablet
+
+      - name: traffic_source
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - organic_search
+                  - paid_search
+                  - direct
+                  - social_media
+                  - email
+                  - referral

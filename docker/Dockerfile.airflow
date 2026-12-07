@@ -2,9 +2,24 @@ FROM apache/airflow:slim-3.4.0-python3.11
 
 USER airflow
 
+# Install ingestion dependencies into the Airflow environment
 COPY requirements.txt /tmp/requirements.txt
 
 RUN pip install --no-cache-dir \
     "apache-airflow==3.4.0" \
     -r /tmp/requirements.txt \
     && pip check
+
+# Copy the independent dbt requirements
+COPY requirements-dbt.txt /tmp/requirements-dbt.txt
+
+# Create an isolated Python environment for dbt
+RUN python -m venv /home/airflow/dbt-venv \
+    && /home/airflow/dbt-venv/bin/python -m pip install \
+        --no-user \
+        --no-cache-dir \
+        -r /tmp/requirements-dbt.txt \
+    && /home/airflow/dbt-venv/bin/python -m pip check
+
+# Verify dbt installation during the image build
+RUN /home/airflow/dbt-venv/bin/dbt --version

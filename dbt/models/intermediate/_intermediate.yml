@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: int_order_payments
+    description: >
+      Order-level payment aggregation containing
+      transaction counts, collected amounts,
+      refunds, and net collected payments.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+  - name: int_order_items
+    description: >
+      Order-level merchandise aggregation containing
+      line item counts, quantities, gross amounts,
+      discounts, and net merchandise amounts.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+  - name: int_orders_enriched
+    description: >
+      Enriched order-level model combining order
+      details, merchandise metrics, payment
+      transactions, and business indicators.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: customer_id
+        description: Customer who placed the order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+  - name: int_customer_sessions
+    description: >
+      Session-level customer behavioral metrics
+      including session duration, funnel progression,
+      purchases, and abandonment indicators.
+
+    columns:
+      - name: session_id
+        description: Unique customer session identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Customer associated with the session.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: purchase_order_id
+        description: >
+          Order associated with a completed purchase.
+          NULL for sessions without a purchase.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id

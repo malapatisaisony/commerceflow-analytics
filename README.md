@@ -1,15 +1,35 @@
 
 # CommerceFlow Analytics
 
-A production-style modern data engineering project for processing, validating, transforming, and analyzing e-commerce data.
+A production-style, end-to-end modern data engineering and analytics platform built using Python, Google BigQuery, Apache Airflow, dbt, and Docker.
 
 ## Project Overview
 
-CommerceFlow Analytics simulates an end-to-end retail data platform covering customer information, product catalogs, orders, payments, and behavioral events.
+CommerceFlow Analytics simulates an e-commerce data platform that processes customer information, product catalogs, orders, payments, refunds, and behavioral events.
 
-The project focuses on reproducible data pipelines, schema enforcement, data quality, cloud warehousing, workflow orchestration, dimensional modeling, and analytics engineering.
+The project demonstrates schema-driven ingestion, cloud data warehousing, dimensional modeling, analytics engineering, automated data quality testing, and workflow orchestration.
 
-## Target Architecture
+### Project Highlights
+
+| Metric | Result |
+|---|---:|
+| Synthetic source records | 33,006 |
+| Raw BigQuery tables | 6 |
+| Source schema fields | 50 |
+| dbt transformation models | 22 |
+| Staging and intermediate views | 10 |
+| Physical transformation tables | 12 |
+| Business analytics marts | 5 |
+| Airflow pipeline tasks | 6 |
+| Python automated tests | 44 |
+| Airflow automated tests | 8 |
+| dbt data quality tests | 145 |
+| Total verified automated tests | 197 |
+| Integrated dbt build | 167/167 successful |
+
+The platform targets a zero-cost local and cloud development environment using BigQuery Sandbox.
+
+## Architecture
 
 ```mermaid
 flowchart TD
@@ -19,143 +39,150 @@ flowchart TD
     D --> E[BigQuery Raw Layer]
     E --> F[dbt Staging Models]
     F --> G[dbt Intermediate Models]
-    G --> H[Dimensional and Analytics Marts]
-    H --> I[Power BI Dashboard]
-    J[Apache Airflow] -. Orchestration .-> C
-    J -. Orchestration .-> D
-    J -. Planned orchestration .-> F
+    G --> H[Dimensions and Fact Tables]
+    H --> I[Business Analytics Marts]
+    I -. Planned .-> J[Power BI Dashboards]
+    K[Apache Airflow] -. Orchestrates .-> A
+    K -. Orchestrates .-> C
+    K -. Orchestrates .-> D
+    K -. Orchestrates dbt build .-> F
 ```
 
-Synthetic data generation, Python ingestion, validation, BigQuery raw warehouse loading, and local Apache Airflow orchestration are implemented.
+The ingestion, warehouse, transformation, data quality, and orchestration layers are implemented and tested.
 
-dbt, dimensional modeling, incremental processing, and Power BI are planned components.
+Incremental processing, Power BI dashboards, and CI/CD remain planned.
 
 ## Technology Stack
 
 ### Implemented
 
-- Python 3.11
-- Faker
-- Google BigQuery
-- Google Cloud CLI
-- Google Cloud BigQuery Python Client
-- Application Default Credentials (ADC)
-- Apache Airflow 3.4.0
-- Docker and Docker Compose
-- SQLite (local Airflow metadata)
-- Python unittest
-- Git and GitHub
+| Technology | Purpose |
+|---|---|
+| Python 3.11 | Data generation and ingestion |
+| Faker | Synthetic data generation |
+| SQL | Warehouse transformations |
+| Google BigQuery | Cloud data warehouse |
+| Google Cloud CLI | Cloud configuration and authentication |
+| Application Default Credentials | Secure local authentication |
+| Apache Airflow 3.4.0 | Workflow orchestration |
+| dbt Core 1.12.8 | SQL transformations and testing |
+| dbt BigQuery 1.12.5 | BigQuery adapter |
+| Docker | Containerized execution |
+| Docker Compose | Local infrastructure management |
+| SQLite | Local Airflow metadata database |
+| unittest | Python and Airflow testing |
+| Git and GitHub | Version control |
 
 ### Planned
 
-- SQL transformations
-- dbt Core
-- GitHub Actions
+- Incremental ELT processing
 - Power BI
+- GitHub Actions CI/CD
 
 ## Source Datasets
 
-| Dataset | Records | Primary Key |
-|---|---:|---|
-| Customers | 1,000 | customer_id |
-| Products | 20 | product_id |
-| Orders | 3,000 | order_id |
-| Order Items | 7,414 | order_item_id |
-| Payments | 3,512 | payment_id |
-| Events | 18,060 | event_id |
-| **Total** | **33,006** | |
+| Dataset | Primary Key | Records | Columns |
+|---|---|---:|---:|
+| Customers | customer_id | 1,000 | 9 |
+| Products | product_id | 20 | 8 |
+| Orders | order_id | 3,000 | 11 |
+| Order Items | order_item_id | 7,414 | 7 |
+| Payments | payment_id | 3,512 | 6 |
+| Events | event_id | 18,060 | 9 |
+| **Total** | | **33,006** | **50** |
 
-The behavioral event dataset contains 5,000 customer sessions supporting future conversion funnel and customer engagement analysis.
+The behavioral event dataset contains 5,000 customer sessions supporting conversion funnel and engagement analysis.
 
-All datasets are synthetic and reproducible.
+All records are synthetic and reproducible.
+
+Detailed source schemas and business rules are documented in [docs/data_model.md](docs/data_model.md).
 
 ## Implemented Features
 
 ### Synthetic Data Generation
 
-- Reproducible generation using fixed random seeds
-- Customer and product generation
-- Relational order and order item generation
-- Decimal-based financial calculations
-- Payment transactions and full refunds
-- Customer behavioral event generation
-- Purchase and order attribution
+- Reproducible generation using fixed random seeds.
+- Relational customer, product, order, and order item datasets.
+- Decimal-based financial calculations.
+- Payment transactions and full-order refunds.
+- Customer behavioral event generation.
+- Session-based customer journeys.
+- Purchase-to-order attribution.
+- Automated source data validation.
 
-### Python Ingestion
+### Python Ingestion Framework
 
-- Centralized source schema definitions
-- Explicit data types and nullable fields
-- Configurable CSV ingestion
-- Header and column count validation
-- Data type validation and conversion
-- UTC timestamp normalization
-- Configurable bounded batch processing
-- Contextual error messages
-- Structured key-value execution logs
-- Unique pipeline run identifiers
-- Dataset and batch-level execution metrics
-- Failure handling and nonzero exit codes
+- Centralized schema definitions.
+- Explicit source data types and nullable fields.
+- CSV header and column validation.
+- Data type conversion and validation.
+- UTC timestamp normalization.
+- Configurable bounded batch processing.
+- Contextual validation errors.
+- Structured key-value execution logs.
+- Unique execution identifiers.
+- Dataset-level and batch-level metrics.
+- Failure handling with nonzero exit codes.
 
-### BigQuery Warehouse Integration
+### BigQuery Warehouse Loading
 
-- Secure authentication using Application Default Credentials
-- Programmatic connection to Google BigQuery
-- Automated creation of six raw warehouse tables
-- Schema-driven BigQuery table definitions
-- Source-to-warehouse data type mapping
-- Required and nullable field enforcement
-- Existing warehouse schema verification
-- Repeatable table creation
-- Validation of all source datasets before uploading
-- Temporary normalized CSV preparation
-- Decimal, date, timestamp, boolean, and null serialization
-- Batch loading through the BigQuery Python client
-- Full-refresh loading using WRITE_TRUNCATE
-- Strict loading with zero tolerated malformed records
-- Load job completion and output row count validation
-- Structured warehouse execution logs
-- Independent warehouse record count verification
-- Verified repeatable loading without row count growth
+- Application Default Credentials authentication.
+- Automated creation of six raw warehouse tables.
+- Schema-driven BigQuery table definitions.
+- Existing table schema verification.
+- Validation of all source datasets before uploading.
+- Temporary normalized CSV preparation.
+- Decimal, date, timestamp, boolean, and null serialization.
+- BigQuery batch load jobs.
+- Strict loading with zero tolerated malformed records.
+- Full-refresh loading using WRITE_TRUNCATE.
+- Load job completion and output row count validation.
+- Independent warehouse record count verification.
+- Repeatable loading without accumulating duplicate records.
 
 ### Apache Airflow Orchestration
 
-- Custom Airflow 3.4.0 Docker image using Python 3.11
-- Local standalone deployment with SQLite metadata
-- Five sequential tasks for generation, validation, table setup, batch loading, and warehouse row count verification
-- Daily cron schedule at 16:00 UTC
-- Two retries per task with a one-minute retry delay
-- Single active DAG run and historical catchup disabled
-- Persistent Airflow metadata and task logs in a Docker volume
-- Read-only source code, DAG, and Google ADC file mounts
-- Local-only web interface and authenticated BigQuery access
-- Verified end-to-end manual execution of all five tasks
+- Custom Airflow Docker image.
+- Six sequential pipeline tasks.
+- Daily cron-based scheduling.
+- Configurable retry policies.
+- Persistent local orchestration metadata.
+- Isolated dbt Python environment.
+- Read-only DAG, source code, and dbt project mounts.
+- Secure Google ADC credential mount.
+- Automated dbt transformations and data quality testing.
+- Failure propagation through subprocess exit codes.
+- Verified integrated ELT execution.
+
+### dbt Analytics Engineering
+
+- Six source definitions.
+- Six staging models.
+- Four intermediate models.
+- Three dimension tables.
+- Four fact tables.
+- Five business analytics marts.
+- Explicit model dependencies using ref() and source().
+- Dimensional modeling and defined table grains.
+- Generic and singular SQL tests.
+- Composite-key uniqueness validation.
+- Financial and behavioral reconciliation.
+- Interactive documentation and data lineage.
 
 ## BigQuery Warehouse
 
-### Development Environment
+### Development Configuration
 
 | Configuration | Value |
 |---|---|
-| Google Cloud Project | commerceflow-analytics |
-| Raw Dataset | commerceflow_raw |
+| Google Cloud project | commerceflow-analytics |
+| Raw dataset | commerceflow_raw |
+| Analytics dataset | commerceflow_analytics |
 | Location | US |
-| Environment | BigQuery Sandbox |
-| Loading Strategy | Full-refresh batch loading |
-| Raw Tables | 6 |
-| Schema Columns | 50 |
-| Verified Records | 33,006 |
-
-### Raw Warehouse Tables
-
-| Table | Columns | Verified Records |
-|---|---:|---:|
-| customers | 9 | 1,000 |
-| products | 8 | 20 |
-| orders | 11 | 3,000 |
-| order_items | 7 | 7,414 |
-| payments | 6 | 3,512 |
-| events | 9 | 18,060 |
-| **Total** | **50** | **33,006** |
+| Development environment | BigQuery Sandbox |
+| Loading strategy | Full-refresh batch loading |
+| Raw tables | 6 |
+| Verified source records | 33,006 |
 
 ### Warehouse Loading Workflow
 
@@ -172,15 +199,9 @@ flowchart TD
 
 All six datasets are validated before warehouse loading begins.
 
-The loader uses WRITE_TRUNCATE to replace the contents of each raw table during successful runs.
+Individual table load jobs are atomic. However, the full six-table loading workflow is not a single atomic transaction.
 
-This prevents records from accumulating across repeated full-refresh loads.
-
-Individual table load jobs are atomic, but the six-table pipeline is not a single atomic transaction.
-
-Incremental loading and historical change tracking are planned for subsequent development phases.
-
-### Verified Warehouse Execution
+### Verified Loading Results
 
 | Metric | First Run | Second Run |
 |---|---:|---:|
@@ -188,18 +209,234 @@ Incremental loading and historical change tracking are planned for subsequent de
 | Records loaded | 33,006 | 33,006 |
 | Successful load jobs | 6 | 6 |
 | Failed load jobs | 0 | 0 |
-| Approximate execution time | 25 seconds | 23 seconds |
-| Verified warehouse records | 33,006 | 33,006 |
+| Approximate duration | 25 seconds | 23 seconds |
 
-Repeated execution preserved the expected record counts across all six raw warehouse tables.
+Execution times represent observed development runs rather than formal performance benchmarks.
 
-Execution times reflect observed development runs and are not formal performance benchmarks.
+## dbt Transformation Architecture
+
+| Layer | Models | Materialization |
+|---|---:|---|
+| Staging | 6 | View |
+| Intermediate | 4 | View |
+| Dimensions | 3 | Table |
+| Facts | 4 | Table |
+| Analytics marts | 5 | Table |
+| **Total** | **22** | |
+
+### Staging Models
+
+The staging layer standardizes raw warehouse data while preserving source-level record grains.
+
+| Model | Responsibility |
+|---|---|
+| stg_customers | Standardize customer attributes |
+| stg_products | Standardize product information |
+| stg_orders | Normalize order records |
+| stg_order_items | Standardize order item records |
+| stg_payments | Normalize payment transactions |
+| stg_events | Standardize behavioral events |
+
+### Intermediate Models
+
+| Model | Grain | Responsibility |
+|---|---|---|
+| int_order_payments | Order | Aggregate payment transactions and refunds |
+| int_order_items | Order | Aggregate quantities and merchandise amounts |
+| int_orders_enriched | Order | Combine order, item, and payment measures |
+| int_customer_sessions | Session | Aggregate behavioral events and funnel stages |
+
+Intermediate models aggregate related records before joining them, reducing the risk of join fanout and inflated financial measures.
+
+## Dimensional Warehouse
+
+### Dimension Tables
+
+| Model | Grain | Verified Records |
+|---|---|---:|
+| dim_customers | Customer | 1,000 |
+| dim_products | Product | 20 |
+| dim_date | Calendar date | 1,333 |
+
+### Fact Tables
+
+| Model | Grain | Verified Records |
+|---|---|---:|
+| fact_orders | Order | 3,000 |
+| fact_order_items | Order line item | 7,414 |
+| fact_payments | Payment transaction | 3,512 |
+| fact_sessions | Customer session | 5,000 |
+
+### Dimensional Relationships
+
+```mermaid
+flowchart LR
+    C[dim_customers] --> O[fact_orders]
+    C --> I[fact_order_items]
+    C --> P[fact_payments]
+    C --> S[fact_sessions]
+    D[dim_date] --> O
+    D --> I
+    D --> P
+    D --> S
+    R[dim_products] --> I
+```
+
+Shared customer and date dimensions support consistent reporting across multiple business processes.
+
+Product-level reporting uses the order item fact table.
+
+The current customer and product dimensions represent current attributes. Historical Slowly Changing Dimensions are not yet implemented.
+
+## Business Analytics Marts
+
+| Model | Grain | Verified Records |
+|---|---|---:|
+| mart_daily_sales | Calendar date | 1,333 |
+| mart_product_performance | Product | 20 |
+| mart_customer_analytics | Customer | 1,000 |
+| mart_payment_performance | Payment date and method | 2,093 |
+| mart_conversion_funnel | Session date, device, and traffic source | 3,629 |
+
+### Daily Sales Analytics
+
+- Daily order and purchase counts.
+- Cancellation and refund counts.
+- Merchandise sales and discounts.
+- Gross and net payment collections.
+- Average order value.
+- Order refund rate.
+- Cancellation rate.
+- Calendar completeness, including inactive dates.
+
+### Product Performance Analytics
+
+- Product-level merchandise sales.
+- Ordered and purchased quantities.
+- Refunded quantities and merchandise amounts.
+- Average selling price.
+- Product and category rankings.
+- Product-level refund and discount rates.
+
+### Customer Analytics
+
+- Purchasing and non-purchasing customers.
+- Repeat purchase behavior.
+- Customer segmentation.
+- Purchase frequency and recency.
+- Customer tenure.
+- Historical customer value.
+- Session engagement.
+- Customer value rankings.
+
+Historical customer value represents cumulative net collected payments, not a prediction of future customer lifetime value or profit.
+
+### Payment Performance Analytics
+
+- Payment method performance.
+- Successful, failed, pending, and refund transactions.
+- Resolved payment attempts.
+- Payment success and failure rates.
+- Gross collections and refunds.
+- Net collected payments.
+- Average successful payment and refund amounts.
+
+### Conversion Funnel Analytics
+
+- Session-based conversion stages.
+- Device performance.
+- Traffic source performance.
+- Cart and checkout abandonment.
+- Funnel stage drop-offs.
+- Session duration and engagement.
+- Overall and stage-level conversion rates.
+
+## Verified Business Metrics
+
+The following results were calculated from the synthetic development dataset.
+
+### Financial Performance
+
+| Metric | Verified Result |
+|---|---:|
+| Total orders | 3,000 |
+| Historical purchases | 2,001 |
+| Refunded orders | 512 |
+| Cancelled orders | 495 |
+| Pending orders | 504 |
+| Gross collected payments | $2,705,461.27 |
+| Payment refunds | $666,253.85 |
+| Net collected payments | $2,039,207.42 |
+| Net purchased merchandise | $1,878,946.86 |
+| Average order value | $1,352.05 |
+| Cancellation rate | 16.50% |
+| Order refund rate | 25.59% |
+
+### Customer Performance
+
+| Metric | Verified Result |
+|---|---:|
+| Registered customers | 1,000 |
+| Purchasing customers | 871 |
+| Repeat customers | 593 |
+| One-time customers | 278 |
+| Non-purchasing customers | 129 |
+| Engaged customers | 989 |
+| Repeat purchase rate | 68.08% |
+| Average historical customer value | $2,039.21 |
+
+### Product Category Performance
+
+| Category | Net Merchandise Sales |
+|---|---:|
+| Clothing | $725,067.33 |
+| Home | $631,505.41 |
+| Electronics | $273,008.24 |
+| Accessories | $249,365.88 |
+
+### Payment Performance
+
+| Metric | Verified Result |
+|---|---:|
+| Total payment transactions | 3,512 |
+| Successful transactions | 2,001 |
+| Failed transactions | 495 |
+| Refund transactions | 512 |
+| Pending transactions | 504 |
+| Payment methods | 5 |
+| Payment success rate | 80.17% |
+| Payment failure rate | 19.83% |
+| Average refund amount | $1,301.28 |
+
+### Conversion Funnel
+
+| Stage | Sessions |
+|---|---:|
+| Page view | 5,000 |
+| Product view | 4,276 |
+| Add to cart | 3,585 |
+| Checkout started | 3,198 |
+| Purchase | 2,001 |
+
+Overall session conversion rate: 40.02%.
+
+### Metric Definitions
+
+- Historical purchases include orders that were subsequently refunded.
+- Payment success rate uses successful and failed payment attempts as its denominator.
+- Pending and refund transactions are excluded from resolved payment attempts.
+- Cash collections are attributed to actual payment transaction dates in payment reporting.
+- Merchandise sales exclude taxes and shipping charges.
+- Refund amounts are stored as positive deductions in analytical financial measures.
+- Conversion rates are calculated using session counts rather than individual event counts.
+- Cart and checkout abandonment can overlap.
+- Ratios must be recalculated from underlying measures when changing reporting grain.
+- Distinct customer and order counts are not additive across arbitrary reporting groups.
+- Product and customer marts represent the full available historical dataset.
+
+All business metrics are illustrative results from synthetic data, not real commercial performance.
 
 ## Apache Airflow Orchestration
-
-Airflow runs locally in Docker. It orchestrates the existing Python modules instead of duplicating their ingestion or loading logic.
-
-The standalone SQLite configuration is for development only, not a production Airflow deployment.
 
 ### DAG Workflow
 
@@ -209,17 +446,20 @@ flowchart TD
     B --> C[create_warehouse_tables]
     C --> D[load_warehouse]
     D --> E[verify_warehouse]
+    E --> F[build_dbt_models]
+    F --> G[Analytics Warehouse]
 ```
 
 ### DAG Tasks
 
 | Task | Responsibility |
 |---|---|
-| generate_source_data | Generate all six synthetic CSV datasets |
-| validate_source_data | Run schema validation and bounded batch processing |
-| create_warehouse_tables | Create or verify the six raw tables |
-| load_warehouse | Execute validated full-refresh BigQuery batch loads |
-| verify_warehouse | Compare each source row count with BigQuery table metadata |
+| generate_source_data | Generate six synthetic source datasets |
+| validate_source_data | Validate source records and schemas |
+| create_warehouse_tables | Create or verify raw BigQuery tables |
+| load_warehouse | Execute validated batch loading |
+| verify_warehouse | Reconcile source and warehouse row counts |
+| build_dbt_models | Build dbt models and execute data quality tests |
 
 ### Execution Configuration
 
@@ -227,122 +467,69 @@ flowchart TD
 |---|---|
 | DAG ID | commerceflow_pipeline |
 | Airflow version | 3.4.0 |
-| Python version | 3.11 |
-| Docker image | commerceflow-airflow:3.4.0 |
-| Metadata database | SQLite |
-| Local UI | http://localhost:8081 |
-| Schedule | `0 16 * * *` (16:00 UTC daily) |
+| Schedule | 0 16 * * * |
+| Schedule timezone | UTC |
 | Catchup | Disabled |
 | Maximum active runs | 1 |
 | Task retries | 2 |
 | Retry delay | 1 minute |
+| Metadata database | SQLite |
+| Local UI | http://localhost:8081 |
 
-The schedule corresponds to 11:00 AM EST or 12:00 PM EDT in New York.
+The daily schedule corresponds to 11:00 AM EST or 12:00 PM EDT in New York.
 
-Docker and Airflow must be running for scheduled execution.
+Docker and Airflow must remain running for scheduled execution.
 
-Each run regenerates the synthetic data and replaces the raw table contents. Use a dedicated development dataset.
+### Dependency Isolation
 
-### Docker Architecture
+The custom Docker image contains two isolated Python environments:
 
-```mermaid
-flowchart TD
-    A[Windows Host] --> B[Docker Compose]
-    B --> C[Custom Airflow Image]
-    C --> D[Airflow API Server]
-    C --> E[Airflow Scheduler]
-    C --> F[DAG Processor]
-    C --> G[Triggerer]
-    C --> H[SQLite Metadata]
-    E --> I[CommerceFlow DAG]
-    I --> J[Python Pipeline]
-    J --> K[BigQuery Warehouse]
-    L[Local ADC Credentials] -. Read-only mount .-> C
-    M[Persistent Docker Volume] --> H
+1. The Airflow environment for orchestration and Python ingestion.
+2. A dedicated virtual environment for dbt transformations.
+
+The dbt executable is located at:
+
+```text
+/home/airflow/dbt-venv/bin/dbt
 ```
 
-### Docker Environment Features
+The dbt project is mounted read-only at:
 
-- Custom image based on the official slim Apache Airflow image
-- Fixed Airflow and Python versions
-- Project dependencies installed during image build
-- Dependency compatibility verification using pip check
-- Dockerfile-specific build context exclusions
-- Read-only DAG and source code mounts
-- Writable source data directory
-- Persistent Airflow metadata and logs
-- Localhost-only web interface
-- Limited task parallelism for local development
-- Google ADC credentials mounted from outside the repository
+```text
+/opt/commerceflow/dbt
+```
 
-### Verified Execution
+Generated dbt artifacts and logs are redirected to writable temporary directories.
 
-| Metric | Observed Result |
+### Verified Integrated Execution
+
+On December 7, 2026, the updated Airflow pipeline successfully executed its final dbt transformation task.
+
+| Metric | Result |
 |---|---:|
-| Successful tasks in first manual run | 5/5 |
-| Failed tasks in first manual run | 0 |
-| Warehouse tables verified | 6 |
-| Warehouse records verified | 33,006 |
-| Final verification task duration | 4.29 seconds |
-| DAG import errors | 0 |
+| Table models | 12 |
+| View models | 10 |
+| Data quality tests | 145 |
+| Successful dbt resources | 167 |
+| Failed resources | 0 |
+| Skipped resources | 0 |
+| Warnings | 0 |
+| dbt execution duration | 108.57 seconds |
 
-The first manual DAG run completed successfully, including source generation, validation, warehouse setup, data loading, and final warehouse verification.
+Verified dbt execution summary:
 
-The daily schedule was recognized by the Airflow UI and verified by a DAG configuration test.
+```text
+Completed successfully
 
-A scheduled run has not been independently verified in the run history.
+Done. PASS=167 WARN=0 ERROR=0 SKIP=0
+NO-OP=0 REUSED=0 TOTAL=167
+```
 
-Observed task duration is not a formal performance benchmark.
+The successful final task followed the preceding ingestion and warehouse verification tasks in the sequential DAG.
+
+The observed duration is not a formal performance benchmark.
 
 ## Automated Testing
-
-50 automated tests cover:
-
-### Source Data Validation
-
-- Primary key uniqueness
-- Foreign key relationships
-- Order and line item financial calculations
-- Payment and refund consistency
-- Customer session consistency
-- Behavioral event sequences
-- Purchase-to-order relationships
-
-### Python Ingestion Validation
-
-- Schema validation
-- Data type conversion
-- Missing and malformed source data
-- Duplicate headers
-- Required and nullable fields
-- Batch processing
-- Pipeline failure handling
-
-### BigQuery Integration Logic
-
-- Warehouse schema conversion
-- Data type mapping
-- Nullable field configuration
-- Decimal serialization
-- Date and timestamp serialization
-- Boolean and null serialization
-- Validated dataset preparation
-- Missing source file handling
-- Successful load job handling
-- Load configuration validation
-- Row count mismatch detection
-- Prevention of uploads when source validation fails
-
-### Airflow DAG Configuration
-
-- DAG discovery and import validation
-- Expected task IDs
-- Sequential task dependencies
-- Cron schedule configuration
-- Historical catchup configuration
-- Maximum active run configuration
-- Task retry count
-- Task retry delay
 
 ### Test Summary
 
@@ -353,36 +540,95 @@ Observed task duration is not a formal performance benchmark.
 | Event validation | 8 |
 | Python ingestion | 12 |
 | BigQuery integration logic | 13 |
-| Airflow DAG configuration | 6 |
-| **Total** | **50** |
+| Airflow DAG configuration and execution logic | 8 |
+| dbt source tests | 12 |
+| dbt staging tests | 38 |
+| dbt intermediate tests | 18 |
+| dbt dimensional tests | 42 |
+| dbt analytics tests | 35 |
+| **Total** | **197** |
 
-Verified results from separate executions:
+### Python Testing Coverage
+
+- Source data integrity.
+- Primary and foreign key consistency.
+- Financial calculations.
+- Payment and refund business rules.
+- Session consistency.
+- Schema validation.
+- Data type conversion.
+- Required and nullable fields.
+- Batch processing.
+- Error handling.
+- BigQuery schema conversion.
+- Serialization and load configuration.
+- Mocked load job behavior.
+
+### Airflow Testing Coverage
+
+- DAG discovery and parsing.
+- Expected six-task structure.
+- Sequential task dependencies.
+- Schedule configuration.
+- Retry configuration.
+- dbt execution command.
+- Subprocess failure propagation.
+
+Airflow tests use mocking to validate dbt execution logic without issuing actual cloud queries.
+
+### dbt Testing Coverage
+
+- Primary key uniqueness.
+- Required field validation.
+- Referential integrity.
+- Accepted business values.
+- Composite-key uniqueness.
+- Source and transformation row count reconciliation.
+- Order and line item financial consistency.
+- Payment and refund consistency.
+- Event sequence validation.
+- Purchase attribution.
+- Dimensional completeness.
+- Financial and behavioral reconciliation.
+- Business KPI validation.
+
+### Analytics Reconciliation
+
+All five business marts have dedicated reconciliation tests:
+
+- analytics_daily_sales_reconciliation
+- analytics_product_reconciliation
+- analytics_customer_reconciliation
+- analytics_payment_reconciliation
+- analytics_funnel_reconciliation
+
+Expected measures are independently recalculated from underlying warehouse tables and compared at the relevant reporting grain.
+
+Bidirectional EXCEPT DISTINCT comparisons detect missing, unexpected, and incorrect records. Separate uniqueness tests detect duplicates.
+
+### Verified Testing Results
+
+Python tests:
 
 ```text
-Local source, ingestion, and BigQuery tests:
+44 tests passed
+```
 
-Ran 44 tests in 0.779s
-OK
+Airflow tests:
 
-Airflow DAG tests inside Docker:
+```text
+Ran 8 tests in 4.124s
 
-Ran 6 tests in 6.689s
 OK
 ```
 
-The Airflow-specific tests are skipped when Airflow is not installed in the local Python environment.
+dbt build:
 
-Run them inside the Airflow container to verify all 50 tests across both environments.
+```text
+PASS=167 WARN=0 ERROR=0 SKIP=0 TOTAL=167
+```
 
-BigQuery unit tests use mock objects and temporary local files.
-
-Running the automated test suite does not require Google Cloud authentication for the test logic.
-
-Actual BigQuery integration was verified separately through successful cloud load jobs and warehouse record count checks.
-
-Airflow configuration tests inspect the DAG without triggering warehouse loads.
-
-The end-to-end DAG run was verified separately in the Airflow UI.
+The 197-test total represents verification across Python, Docker-based Airflow, and dbt executions. It does not represent 197 tests executed in a single command.
 
 ## Repository Structure
 
@@ -395,6 +641,12 @@ commerceflow-analytics/
 |-- dashboards/
 |-- data/
 |-- dbt/
+|   |-- models/
+|   |   |-- staging/
+|   |   |-- intermediate/
+|   |   `-- marts/
+|   |-- tests/
+|   `-- dbt_project.yml
 |-- docker/
 |   |-- Dockerfile.airflow
 |   `-- Dockerfile.airflow.dockerignore
@@ -417,34 +669,42 @@ commerceflow-analytics/
 |   |-- test_bigquery.py
 |   `-- test_airflow_dag.py
 |-- docker-compose.yml
+|-- requirements.txt
+|-- requirements-dbt.txt
 |-- .gitignore
-|-- README.md
-`-- requirements.txt
+`-- README.md
 ```
+
+Local credentials, virtual environments, generated datasets, and dbt execution artifacts are excluded from version control.
 
 ## Getting Started
 
-### 1. Clone the repository
+The following instructions use Windows and PowerShell.
+
+### Prerequisites
+
+- Python 3.11
+- Git
+- Docker Desktop
+- Google Cloud CLI
+- Google Cloud project with BigQuery access
+
+### 1. Clone the Repository
 
 ```powershell
 git clone https://github.com/malapatisaisony/commerceflow-analytics.git
 cd commerceflow-analytics
 ```
 
-### 2. Create a virtual environment
+### 2. Configure Python
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-### 3. Install dependencies
-
-```powershell
 python -m pip install -r requirements.txt
 ```
 
-### 4. Generate source datasets
+### 3. Generate Synthetic Data
 
 ```powershell
 python src/generate_data.py
@@ -452,7 +712,7 @@ python src/generate_payments.py
 python src/generate_events.py
 ```
 
-### 5. Run the local ingestion pipeline
+### 4. Validate Source Data
 
 ```powershell
 python -m src.run_ingestion --batch-size 1000
@@ -460,196 +720,196 @@ python -m src.run_ingestion --batch-size 1000
 
 Expected results:
 
-- 6 datasets validated
-- 33,006 records processed
-- 36 batches processed
-- Successful pipeline completion
+- Six datasets validated.
+- 33,006 source records processed.
+- 36 batches processed.
 
-### 6. Run automated tests
+### 5. Execute Python Tests
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-Latest verified local result before adding DAG tests: 44 passing tests.
+The local environment should execute 44 Python tests.
 
-Airflow tests require the Docker environment and are skipped if Airflow is not installed locally.
-
-See the Airflow setup below for running the six additional DAG tests.
+Airflow-specific tests are skipped when Airflow is not installed locally. Run those tests inside Docker.
 
 ## Google BigQuery Setup
 
-The following steps are required only when running the cloud warehouse components.
+### 1. Create a Google Cloud Project
 
-### 1. Create a Google Cloud project
-
-Open the Google Cloud Console:
+Open:
 
 https://console.cloud.google.com/bigquery
 
-Create a Google Cloud project and access BigQuery using the sandbox environment.
+Create a dedicated development project.
 
-This implementation was developed using:
+The original development project uses:
 
-- Project ID: commerceflow-analytics
-- Location: US
+```text
+commerceflow-analytics
+```
 
-Users reproducing the project should use their own Google Cloud project ID.
+Users reproducing the project should configure their own project ID.
 
-### 2. Create the raw dataset
+### 2. Create BigQuery Datasets
 
-Create a BigQuery dataset with:
+Create the following datasets in the US multi-region:
 
-- Dataset ID: commerceflow_raw
-- Data location: US
+```text
+commerceflow_raw
+commerceflow_analytics
+```
 
-### 3. Install Google Cloud CLI
+### 3. Configure Google Cloud Authentication
 
-Installation instructions:
+Install Google Cloud CLI:
 
 https://cloud.google.com/sdk/docs/install
 
-Initialize the CLI:
+Then run:
 
 ```powershell
 gcloud init
-```
-
-Select the appropriate Google Cloud project.
-
-Compute Engine is not required for this pipeline.
-
-### 4. Configure application authentication
-
-```powershell
 gcloud auth application-default login
 ```
 
-Application Default Credentials allow the Python client to authenticate without hardcoded credentials.
+Select your Google Cloud project.
 
-Authentication files must remain outside the repository.
+Compute Engine is not required.
 
-### 5. Configure the warehouse connection
+### 4. Configure Project Identifiers
 
-The current development configuration is defined in:
+Update the relevant configuration in:
 
 ```text
 src/create_bigquery_tables.py
+docker-compose.yml
+dbt/models/staging/_sources.yml
+dbt/profiles.yml
 ```
 
-Update PROJECT_ID, DATASET_ID, and LOCATION if using a different Google Cloud environment.
+Use your own project ID and keep source and analytics dataset locations consistent.
 
-The loader imports these shared configuration values.
+The current implementation uses development-specific project configuration. Environment-based configuration is planned.
 
-Environment-based configuration is planned as part of future deployment improvements.
-
-### 6. Create the warehouse tables
+### 5. Create Raw Tables
 
 ```powershell
 python -m src.create_bigquery_tables
 ```
 
-Expected results:
-
-```text
-Ready: customers | 9 columns
-Ready: products | 8 columns
-Ready: orders | 11 columns
-Ready: order_items | 7 columns
-Ready: payments | 6 columns
-Ready: events | 9 columns
-
-Total tables: 6
-Total columns: 50
-
-BigQuery table setup completed successfully.
-```
-
-### 7. Load validated data into BigQuery
+### 6. Load Source Data
 
 ```powershell
 python -m src.load_bigquery
 ```
 
-Expected final log message:
+Expected result:
 
 ```text
 event=warehouse_load_completed status=success datasets=6 records=33006
 ```
 
-Warning: The loader uses full-refresh loading and replaces the contents of the configured raw tables.
+Warning: The current loader replaces the contents of the configured raw tables through WRITE_TRUNCATE.
 
-Use a dedicated development dataset.
+Always use a dedicated development dataset.
 
-### 8. Verify warehouse record counts
+## Local dbt Setup
 
-Inspect the six tables in the BigQuery console.
+### 1. Create an Isolated Environment
 
-Alternatively, retrieve table metadata using Python:
-
-```python
-from google.cloud import bigquery
-
-client = bigquery.Client(
-    project="commerceflow-analytics"
-)
-
-dataset_id = (
-    "commerceflow-analytics.commerceflow_raw"
-)
-
-total_records = 0
-
-for table in client.list_tables(dataset_id):
-
-    metadata = client.get_table(table.reference)
-
-    print(
-        f"{table.table_id}: "
-        f"{metadata.num_rows:,} records"
-    )
-
-    total_records += metadata.num_rows
-
-print(f"Total: {total_records:,} records")
+```powershell
+deactivate
+python -m venv .venv-dbt
+.\.venv-dbt\Scripts\Activate.ps1
+python -m pip install -r requirements-dbt.txt
+python -m pip check
 ```
 
-Expected total: 33,006 records.
+### 2. Configure the dbt Profile
 
-## Local Airflow Setup
+Create a local file:
 
-The following instructions are intended for Windows and PowerShell.
+```text
+dbt/profiles.yml
+```
 
-Complete the BigQuery project, dataset, and ADC setup first.
+Example configuration:
 
-Install and start Docker Desktop with Linux containers enabled.
+```yaml
+commerceflow_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: YOUR_GOOGLE_CLOUD_PROJECT
+      dataset: commerceflow_analytics
+      location: US
+      threads: 2
+      priority: interactive
+      job_execution_timeout_seconds: 300
+      job_retries: 1
+      maximum_bytes_billed: 1000000000
+```
 
-The configuration was verified on an 8 GB Windows laptop using a lightweight standalone Airflow deployment. Resource requirements may vary.
+Replace the project placeholder with your actual Google Cloud project ID.
 
-### 1. Verify Docker
+The profile remains local and is excluded from Git.
+
+### 3. Verify Connectivity
+
+```powershell
+dbt debug --project-dir dbt --profiles-dir dbt
+```
+
+Expected result:
+
+```text
+All checks passed!
+```
+
+### 4. Build Models and Run Tests
+
+```powershell
+dbt build --project-dir dbt --profiles-dir dbt
+```
+
+Expected result:
+
+```text
+PASS=167 WARN=0 ERROR=0 SKIP=0 TOTAL=167
+```
+
+### 5. Run Data Tests Separately
+
+```powershell
+dbt test --project-dir dbt --profiles-dir dbt
+```
+
+### 6. List Transformation Models
+
+```powershell
+dbt ls --resource-type model --output name --project-dir dbt --profiles-dir dbt
+```
+
+Expected model count: 22.
+
+## Docker and Airflow Setup
+
+Complete the BigQuery and dbt profile configuration before starting the integrated pipeline.
+
+### 1. Start Docker Desktop
+
+Verify Docker:
 
 ```powershell
 docker info --format '{{.ServerVersion}}'
 docker compose version
 ```
 
-Development environment:
-
-- Docker Engine 29.8.0
-- Docker Compose 5.5.1
-- Approximately 3.70 GiB available Docker memory
-
-### 2. Configure project and credentials
-
-Update PROJECT_ID, DATASET_ID, and LOCATION in:
-
-```text
-src/create_bigquery_tables.py
-```
-
-Set GOOGLE_CLOUD_PROJECT in docker-compose.yml to match your project ID.
-
-Verify that the local ADC file exists without printing its contents:
+### 2. Verify Google ADC Credentials
 
 ```powershell
 Test-Path "$env:APPDATA\gcloud\application_default_credentials.json"
@@ -661,154 +921,79 @@ Expected result:
 True
 ```
 
-The Compose configuration mounts that file read-only at:
+The credentials are mounted read-only inside the container at:
 
 ```text
 /opt/credentials/adc.json
 ```
 
-It also sets GOOGLE_APPLICATION_CREDENTIALS.
+The credentials are not copied into the Docker image.
 
-The credentials are not copied into the repository or Docker image.
-
-Only use this mount in a trusted local development environment.
-
-Read-only access prevents modification but still grants the container access to the credentials.
-
-### 3. Build the custom Airflow image
+### 3. Build the Custom Image
 
 ```powershell
 docker build -f docker/Dockerfile.airflow -t commerceflow-airflow:3.4.0 .
 ```
 
-The Dockerfile extends the official slim Airflow image, installs project dependencies, and runs pip check.
-
-Its Dockerfile-specific ignore file restricts the build context.
-
-### 4. Verify the Airflow image
-
-```powershell
-docker run --rm commerceflow-airflow:3.4.0 airflow version
-```
-
-Expected result:
-
-```text
-3.4.0
-```
-
-Verified project dependency versions:
-
-| Dependency | Version |
-|---|---|
-| Apache Airflow | 3.4.0 |
-| Faker | 40.63.0 |
-| Google Cloud BigQuery | 3.47.1 |
-| tzdata | 2026.6 |
-
-### 5. Validate Docker Compose configuration
+### 4. Validate Docker Compose
 
 ```powershell
 docker compose config --quiet
 ```
 
-Expected result: No configuration errors.
-
-### 6. Verify Docker-to-BigQuery authentication
-
-```powershell
-docker compose run --rm --no-deps airflow python -c "from google.cloud import bigquery; client = bigquery.Client(project='commerceflow-analytics'); dataset = client.get_dataset('commerceflow-analytics.commerceflow_raw'); print('Docker to BigQuery connection successful'); print('Dataset:', dataset.dataset_id); print('Location:', dataset.location)"
-```
-
-Expected result:
-
-```text
-Docker to BigQuery connection successful
-Dataset: commerceflow_raw
-Location: US
-```
-
-Adjust the project and dataset identifiers if using a different environment.
-
-### 7. Start Airflow
+### 5. Start Airflow
 
 ```powershell
 docker compose up -d
 docker compose ps
 ```
 
-Open the local Airflow dashboard:
+Open:
 
 http://localhost:8081
 
-The interface is bound to 127.0.0.1 on the host.
+### 6. Sign In
 
-Airflow initializes its local metadata database and generates an admin password during standalone startup.
-
-On Windows, copy the generated admin password privately to the clipboard:
+For the local Simple Auth Manager deployment, copy the generated admin password privately:
 
 ```powershell
 (docker compose exec -T airflow cat /opt/airflow/simple_auth_manager_passwords.json.generated | ConvertFrom-Json).admin | Set-Clipboard
 ```
 
-Sign in using:
+Username: admin
 
-- Username: admin
-- Password: privately copied generated password
+Paste the generated password into the login form.
 
-Do not share or commit passwords, credentials, or secret-bearing logs.
+Never share or commit credentials.
 
-Use a unique password.
-
-### 8. Verify DAG discovery
+### 7. Verify Containerized dbt
 
 ```powershell
-docker compose exec airflow airflow dags list
+docker compose exec -T airflow /home/airflow/dbt-venv/bin/dbt --version
 ```
 
 ```powershell
-docker compose exec airflow airflow dags list-import-errors
+docker compose exec -T airflow /home/airflow/dbt-venv/bin/dbt debug --project-dir /opt/commerceflow/dbt --profiles-dir /opt/commerceflow/dbt
+```
+
+### 8. Verify DAG Discovery
+
+```powershell
+docker compose exec -T airflow airflow dags list
+```
+
+```powershell
+docker compose exec -T airflow airflow dags list-import-errors
 ```
 
 Expected results:
 
-- commerceflow_pipeline is listed
-- No DAG import errors
+- commerceflow_pipeline is discovered.
+- No DAG import errors.
 
-A Graphviz warning may appear in the slim image. It did not prevent DAG discovery or successful pipeline execution.
+A Graphviz warning may appear in the slim Airflow image without preventing DAG execution.
 
-### 9. Execute the pipeline
-
-Open the Dags page in the Airflow dashboard.
-
-Enable commerceflow_pipeline and trigger a single run.
-
-Inspect the Graph view and task execution logs.
-
-All five tasks should succeed.
-
-Expected warehouse verification:
-
-```text
-[SUCCESS] customers: 1,000 records
-[SUCCESS] products: 20 records
-[SUCCESS] orders: 3,000 records
-[SUCCESS] order_items: 7,414 records
-[SUCCESS] payments: 3,512 records
-[SUCCESS] events: 18,060 records
-
-Warehouse verification successful: 33,006 records
-```
-
-The DAG is configured with a daily schedule.
-
-Enabling it also allows scheduled execution.
-
-Set schedule=None in the DAG and keep it unpaused if manual execution only is preferred.
-
-Avoid running the standalone loader or generators concurrently with an active DAG run because they share the source files and raw tables.
-
-### 10. Run Airflow DAG tests
+### 9. Run Airflow Tests
 
 ```powershell
 Get-Content -Raw tests\test_airflow_dag.py | docker compose exec -T airflow python -
@@ -817,259 +1002,285 @@ Get-Content -Raw tests\test_airflow_dag.py | docker compose exec -T airflow pyth
 Expected result:
 
 ```text
-Ran 6 tests in ...s
+Ran 8 tests
 
 OK
 ```
 
-This command tests DAG configuration inside Docker without executing the ingestion tasks.
+### 10. Execute the Integrated Pipeline
 
-### 11. Monitor Airflow
+Open the Airflow UI.
 
-Check running containers:
+Enable commerceflow_pipeline and trigger a single DAG run.
+
+Inspect all six tasks and their logs.
+
+The final dbt task should build 22 models and execute 145 data quality tests.
+
+Do not run the standalone generators, warehouse loader, or dbt build concurrently with an active DAG run.
+
+### 11. Monitor the Environment
 
 ```powershell
 docker compose ps
-```
-
-Inspect container logs locally:
-
-```powershell
 docker compose logs --tail 100 airflow
-```
-
-Check container resource usage:
-
-```powershell
 docker stats --no-stream commerceflow-airflow
 ```
 
-Inspect individual task execution logs through the Airflow dashboard.
+Review logs privately before sharing them.
 
-Logs may contain sensitive information. Review them locally before sharing.
+### 12. Stop Airflow
 
-### 12. Stop the Airflow environment
-
-When no tasks are running:
+When no pipeline tasks are running:
 
 ```powershell
 docker compose stop
 ```
 
-### 13. Resume the Airflow environment
+Restart using:
 
 ```powershell
 docker compose up -d
 ```
 
-The named airflow_home volume preserves local Airflow metadata, configuration, and logs.
+The named airflow_home volume preserves local Airflow metadata and logs.
 
-Do not use docker compose down -v unless you intend to remove that persisted state.
+Do not use docker compose down -v unless you intend to delete persisted Airflow state.
 
-The data directory bind mount holds the generated CSV files.
+## dbt Documentation and Data Lineage
+
+Generate interactive warehouse documentation:
+
+```powershell
+dbt docs generate --project-dir dbt --profiles-dir dbt
+```
+
+Launch the documentation server:
+
+```powershell
+dbt docs serve --project-dir dbt --profiles-dir dbt --port 8082
+```
+
+Open:
+
+http://localhost:8082
+
+The documentation provides:
+
+- Source table definitions.
+- Model descriptions.
+- Warehouse column schemas.
+- Data quality tests.
+- Compiled SQL.
+- Upstream and downstream model dependencies.
+- Interactive data lineage.
+
+Generated artifacts include:
+
+```text
+dbt/target/index.html
+dbt/target/manifest.json
+dbt/target/catalog.json
+```
+
+Documentation generation and the interactive lineage graph have been verified locally.
+
+Generated artifacts remain excluded from Git. They can be recreated using the provided commands.
+
+Stop the documentation server using Ctrl+C.
 
 ## Scheduling and Failure Handling
 
-The CommerceFlow pipeline uses the following scheduling and execution configuration:
+The DAG executes sequentially and allows one active DAG run at a time.
 
-```python
-schedule="0 16 * * *"
-catchup=False
-max_active_runs=1
-```
+Both Python ingestion and dbt execution use subprocess calls with check=True.
 
-Default task configuration:
+Unsuccessful commands raise exceptions, allowing Airflow to retry or fail the affected task.
 
-```python
-default_args={
-    "owner": "commerceflow",
-    "retries": 2,
-    "retry_delay": timedelta(minutes=1),
-}
-```
+Downstream tasks depend on successful upstream completion.
 
-The pipeline executes tasks sequentially.
+dbt build executes models and tests in dependency order. Failed upstream tests can prevent dependent models from building.
 
-Python subprocesses use check=True so that unsuccessful script execution results in an Airflow task failure.
+The current architecture does not provide a single atomic transaction across all raw and transformed warehouse tables.
 
-Airflow can retry failed tasks according to the configured retry policy.
-
-Successful downstream execution depends on the completion of upstream tasks.
-
-The full-refresh loading strategy allows repeated warehouse loads without increasing the expected record counts.
-
-However, the pipeline does not provide a single atomic transaction across all six warehouse tables.
+Incremental recovery and persistent ingestion audit metadata remain planned improvements.
 
 ## Security and Cost Management
 
-- Synthetic data only
-- No hardcoded passwords or access tokens
-- Application Default Credentials for authentication
-- Credentials stored outside the Git repository
-- Generated source CSV files excluded from Git
-- BigQuery sandbox used for development
-- No additional paid cloud services required by the current implementation
-- Batch loading instead of streaming ingestion
-- Metadata-based warehouse row count verification
-- Local Airflow deployment with UI bound to localhost
-- ADC mounted read-only from outside the repository
-- Local Airflow credentials stored in its persistent volume
-- Restricted Docker build context
-- Non-root Airflow container user
-- Local development authentication
+- Synthetic data only.
+- No hardcoded passwords or access tokens.
+- Application Default Credentials for cloud authentication.
+- Read-only Google credential mount.
+- Credentials stored outside the repository.
+- Generated source files excluded from Git.
+- Local dbt profiles excluded from Git.
+- Restricted Docker build context.
+- Non-root Airflow container user.
+- Read-only transformation source code.
+- Localhost-only Airflow interface.
+- BigQuery Sandbox development.
+- Batch loading instead of streaming ingestion.
+- Configured dbt maximum bytes billed per query.
+- Isolated Python dependency environments.
 
-The project targets a zero-cost development environment.
+The project targets zero-cost development. Usage remains subject to BigQuery Sandbox quotas and restrictions.
 
 ### BigQuery Sandbox Limitations
 
-The sandbox has usage quotas and feature restrictions, including automatic table expiration after 60 days.
+- Limited storage and query processing quotas.
+- Automatic table expiration after 60 days.
+- No streaming ingestion.
+- DML restrictions, including MERGE.
+- Incremental strategies must account for sandbox limitations.
 
-Streaming ingestion and DML statements such as MERGE are not supported in the sandbox.
-
-The current implementation uses full-refresh batch loading to accommodate these restrictions.
-
-Future incremental processing and dimensional modeling will be evaluated against sandbox capabilities before introducing additional cloud services.
-
-Official sandbox documentation:
+Official documentation:
 
 https://cloud.google.com/bigquery/docs/sandbox
 
 ### Airflow Deployment Limitations
 
-The current standalone deployment uses SQLite and local Docker resources.
+The standalone Airflow deployment uses SQLite and local Docker resources.
 
-It is designed for development, learning, and portfolio demonstration.
+It is intended for development, learning, and portfolio demonstration rather than a production deployment.
 
-It is not a production Airflow deployment.
+A production implementation would require evaluating:
 
-Scheduled execution depends on the local Docker environment remaining available.
+- Production metadata databases and executors.
+- Secure deployment authentication.
+- Secret management.
+- Infrastructure monitoring and alerting.
+- High availability.
+- Persistent execution metadata.
+- Failure recovery and operational controls.
 
-A future production deployment would require evaluating a production-grade metadata database, executor, authentication configuration, monitoring, and deployment infrastructure.
+### Warehouse Modeling Limitations
 
-## Data Model
-
-Source dataset definitions, primary keys, foreign keys, and event business rules are documented in [docs/data_model.md](docs/data_model.md).
+- Current loading uses full refresh rather than incremental processing.
+- Customer and product dimensions do not maintain historical versions.
+- Source freshness monitoring is not yet implemented.
+- Historical customer value is not predictive CLV.
+- Business metrics are derived from synthetic data.
+- Power BI dashboards are not yet implemented.
 
 ## Implementation Roadmap
 
 ### Phase 1: Project Foundation
 
-- [x] Project foundation
-- [x] Git and GitHub repository
-- [x] Python virtual environment
 - [x] Repository organization
+- [x] Python development environment
+- [x] Git and GitHub configuration
 
 ### Phase 2: Synthetic Data Generation
 
-- [x] Source data modeling
+- [x] Relational source data modeling
 - [x] Customer and product generation
-- [x] Order and order item generation
-- [x] Payment and refund generation
+- [x] Orders and order items
+- [x] Payments and refunds
 - [x] Behavioral event generation
-- [x] Automated source data validation
+- [x] Automated source validation
 
 ### Phase 3: Python Ingestion
 
-- [x] Python CSV ingestion
-- [x] Schema and data type validation
+- [x] Schema-driven ingestion
+- [x] Data type validation
 - [x] Configurable batch processing
-- [x] Logging and error handling
-- [x] Execution metadata logging
+- [x] Structured execution logging
+- [x] Failure handling
 - [x] Automated ingestion tests
 
 ### Phase 4: BigQuery Warehouse
 
-- [x] Google BigQuery integration
+- [x] BigQuery integration
 - [x] Secure cloud authentication
-- [x] Automated warehouse table creation
-- [x] Full-refresh warehouse loading
-- [x] Warehouse record count verification
-- [x] Repeatable warehouse loading verification
-- [x] Automated BigQuery unit tests
+- [x] Automated raw table creation
+- [x] Full-refresh batch loading
+- [x] Warehouse row count verification
+- [x] Repeatable loading verification
 
 ### Phase 5: Apache Airflow
 
 - [x] Custom Airflow Docker image
-- [x] Docker Compose configuration
-- [x] Dockerized ingestion environment
-- [x] Secure Docker-to-BigQuery authentication
-- [x] Persistent local Airflow metadata
-- [x] Apache Airflow orchestration
-- [x] Five-task CommerceFlow DAG
-- [x] Task dependency management
-- [x] Task retry configuration
-- [x] Daily schedule configuration and validation
-- [x] End-to-end manual DAG execution
-- [x] Warehouse verification through Airflow
-- [x] Automated Airflow DAG tests
-- [ ] Independently verify scheduled DAG execution
+- [x] Docker Compose environment
+- [x] DAG orchestration
+- [x] Task dependencies
+- [x] Daily schedule configuration
+- [x] Task retry policies
+- [x] Manual pipeline execution
+- [x] Automated DAG tests
 
 ### Phase 6: dbt Transformations
 
-- [ ] dbt project configuration
-- [ ] BigQuery adapter integration
-- [ ] Source definitions
-- [ ] Staging models
-- [ ] Intermediate models
-- [ ] Dimensional and star-schema modeling
-- [ ] Fact and dimension tables
-- [ ] Warehouse data quality tests
-- [ ] Source freshness and data lineage
-- [ ] Analytics marts
+- [x] dbt project configuration
+- [x] BigQuery adapter integration
+- [x] Source definitions
+- [x] Six staging models
+- [x] Four intermediate models
+- [x] Three dimension tables
+- [x] Four fact tables
+- [x] Five analytics marts
+- [x] Generic data quality tests
+- [x] Singular SQL tests
+- [x] Composite-key uniqueness tests
+- [x] Financial and behavioral reconciliation
+- [x] Complete dbt build
+- [x] Containerized dbt environment
+- [x] Airflow and dbt integration
+- [x] Integrated ELT execution
+- [x] Interactive dbt documentation
+- [x] Data lineage verification
 
 ### Phase 7: Incremental ELT
 
-- [ ] Incremental warehouse loading
-- [ ] Change tracking
-- [ ] Slowly Changing Dimensions
-- [ ] Dedicated persistent ingestion execution metadata
-- [ ] Incremental processing validation
+- [ ] Sandbox-compatible incremental loading strategy
+- [ ] Watermark-based change processing
+- [ ] Duplicate prevention
+- [ ] Idempotency validation
+- [ ] Historical dimension strategy
+- [ ] Source freshness monitoring
+- [ ] Persistent execution metadata
+- [ ] Failure recovery
+- [ ] Incremental processing tests
 
-### Phase 8: Analytics and Dashboard
+### Phase 8: Power BI Analytics
 
-- [ ] Business KPI definitions
-- [ ] Revenue and sales analytics
-- [ ] Customer analytics
-- [ ] Product analytics
-- [ ] Power BI dashboard
+- [x] Business KPI definitions
+- [x] Sales analytics marts
+- [x] Product analytics marts
+- [x] Customer analytics marts
+- [x] Payment analytics marts
+- [x] Conversion funnel analytics marts
+- [ ] Power BI connectivity
+- [ ] DAX measures
+- [ ] Interactive dashboard development
+- [ ] Dashboard validation
 
 ### Phase 9: CI/CD and Documentation
 
 - [ ] GitHub Actions CI/CD
-- [ ] Automated pipeline checks
+- [ ] Automated repository checks
 - [ ] Environment-based configuration
 - [ ] Final architecture documentation
 - [ ] Reproducibility verification
-- [ ] Project demonstration
-
-## Planned Analytics
-
-- Revenue and sales performance
-- Customer retention
-- Customer cohort analysis
-- Conversion funnel analysis
-- Customer lifetime value
-- Product performance
-- Payment and refund analysis
+- [ ] Project screenshots and demonstration
 
 ## Current Status
 
-The synthetic data generation, local Python ingestion, BigQuery raw warehouse, and local Apache Airflow orchestration components are implemented and tested.
+CommerceFlow Analytics currently implements a complete full-refresh ELT architecture using Python, BigQuery, Airflow, dbt, and Docker.
 
-The warehouse contains 33,006 validated synthetic records across six raw tables and 50 schema columns.
+The system processes 33,006 synthetic records across six source datasets and produces 22 transformation models, including five business analytics marts.
 
-Repeated full-refresh loads have been verified to preserve the expected warehouse record counts.
+A total of 197 automated tests have been verified across Python, Airflow, and dbt.
 
-All 50 automated tests have passed across separate local and Docker test executions.
+The integrated Airflow dbt task successfully executed 167 resources with zero errors, warnings, or skipped resources.
 
-The five-task Airflow DAG successfully completed an end-to-end manual run and verified all six warehouse row counts.
+Interactive dbt documentation and data lineage are available.
 
-Daily scheduling is configured and tested. A scheduled run has not been independently verified in the run history.
+The next development phase focuses on incremental ELT processing while preserving the project's zero-cost development target.
 
-Airflow persists its orchestration metadata and logs locally.
+## Author
 
-Custom ingestion execution metadata is still captured through logs rather than a dedicated metadata table.
+Sai Sony Malapati
 
-The next development phase introduces dbt transformations, SQL staging and intermediate models, and dimensional analytics.
+MS in Data Science, Stony Brook University
 
-Incremental loading, analytics marts, dashboarding, and CI/CD remain planned.
+GitHub: https://github.com/malapatisaisony

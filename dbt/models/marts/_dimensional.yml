@@ -1,0 +1,191 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: >
+      Customer dimension containing one record per
+      customer with current descriptive attributes.
+
+    columns:
+      - name: customer_id
+        description: Unique customer dimension key.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    description: >
+      Product dimension containing current product
+      attributes, categories, brands and catalog prices.
+
+    columns:
+      - name: product_id
+        description: Unique product dimension key.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: >
+      Continuous calendar dimension supporting daily,
+      weekly, monthly, quarterly and yearly analytics.
+
+    columns:
+      - name: date_key
+        description: Integer date key in YYYYMMDD format.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: calendar_date
+        description: Calendar date.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_orders
+    description: >
+      Order-level fact table containing merchandise,
+      payment, refund and order status measures.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: order_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+  - name: fact_order_items
+    description: >
+      Line-item-level fact table supporting product,
+      category, brand and merchandise analytics.
+
+    columns:
+      - name: order_item_id
+        description: Unique order line item identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fact_orders')
+                field: order_id
+
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id
+
+      - name: order_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+  - name: fact_payments
+    description: >
+      Transaction-level payment fact table supporting
+      payment methods, collections and refund analytics.
+
+    columns:
+      - name: payment_id
+        description: Unique payment transaction identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fact_orders')
+                field: order_id
+
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: payment_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+  - name: fact_sessions
+    description: >
+      Session-level behavioral fact table supporting
+      conversion funnels, customer engagement,
+      traffic sources and abandonment analytics.
+
+    columns:
+      - name: session_id
+        description: Unique customer session identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: session_date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: purchase_order_id
+        description: >
+          Associated order identifier for purchasing
+          sessions. NULL for non-purchasing sessions.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fact_orders')
+                field: order_id
