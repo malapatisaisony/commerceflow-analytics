@@ -1,0 +1,102 @@
+table dim_products
+	lineageTag: 54efa326-cbc6-4d5a-b514-d7e396f68f32
+
+	column product_id
+		dataType: string
+		lineageTag: f5c63a58-80ba-4e6e-a8c7-0187d0618353
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 65a70e27-8b01-4041-b501-2841e00c90cc
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: c757eaf1-b9b8-4cd9-87e3-18cfdd724e35
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: a5bf4365-4523-42cd-b238-873a06d94207
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 0f1922fe-f2c3-4d1e-b76c-6558e03affee
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 12244aa6-f1ca-4157-b706-6cb94d3dc4dc
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_status
+		dataType: string
+		lineageTag: ebd72c9e-3702-495c-b379-e047bf40c997
+		summarizeBy: none
+		sourceColumn: product_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7e27be3f-d932-474a-ab88-1aad8723de71
+		summarizeBy: none
+		sourceColumn: created_at
+
+		variation Variation
+			isDefault
+			relationship: cebf6ed2-6c34-44a6-8275-f27ddae2674d
+			defaultHierarchy: LocalDateTable_516c6fd7-32ec-4710-af35-b2fbfffe370f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7792744a-f561-4a73-a0a9-6cfad674f44b
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		variation Variation
+			isDefault
+			relationship: e8ca6182-5737-4aa0-9f1d-6c2edce4b4b1
+			defaultHierarchy: LocalDateTable_094dbc7e-81bd-4e81-ae86-6369aeb2f733.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_products = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"commerceflow-analytics_Database" = Source{[Name="commerceflow-analytics",Kind="Database"]}[Data],
+				    commerceflow_analytics_Schema = #"commerceflow-analytics_Database"{[Name="commerceflow_analytics",Kind="Schema"]}[Data],
+				    dim_products_Table = commerceflow_analytics_Schema{[Name="dim_products",Kind="Table"]}[Data]
+				in
+				    dim_products_Table
+
+	annotation PBI_ResultType = Table

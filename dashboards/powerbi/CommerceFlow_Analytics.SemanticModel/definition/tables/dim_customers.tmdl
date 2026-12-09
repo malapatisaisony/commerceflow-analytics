@@ -1,0 +1,103 @@
+table dim_customers
+	lineageTag: 63b0a7f1-997d-48ff-974c-30773b0d2e1b
+
+	column customer_id
+		dataType: string
+		lineageTag: 914fafb7-40b4-4e98-aeb6-1583cbe0ad60
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: 76abc5fa-0955-4c9c-bb3f-23db7f19ecfa
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: 3959d0ac-6875-4f3d-a363-9728c369adef
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 615bf24f-f8b2-4d8f-af4e-74c08a5a4061
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column signup_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 04393411-18b2-44c9-9783-c8682d1a1ab4
+		summarizeBy: none
+		sourceColumn: signup_date
+
+		variation Variation
+			isDefault
+			relationship: 46028e04-8ca2-4bd3-b398-27363616f4fd
+			defaultHierarchy: LocalDateTable_67754c29-5642-4380-a0eb-7e1a14e872ca.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column country
+		dataType: string
+		lineageTag: a71bc2f6-f50e-40cb-9a5c-f5e468aa2d7d
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: f3a15500-1e91-40a0-b497-4e3dfa75e74d
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: 134d6408-c5e2-4232-acbf-7ae36869218e
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b4fdbba7-496c-46bf-9863-4ea6ef718949
+		summarizeBy: none
+		sourceColumn: updated_at
+
+		variation Variation
+			isDefault
+			relationship: aa9b323e-0658-4552-b607-21787ae54e54
+			defaultHierarchy: LocalDateTable_bd527545-5581-4911-b403-6cec70a997d1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customers = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"commerceflow-analytics_Database" = Source{[Name="commerceflow-analytics",Kind="Database"]}[Data],
+				    commerceflow_analytics_Schema = #"commerceflow-analytics_Database"{[Name="commerceflow_analytics",Kind="Schema"]}[Data],
+				    dim_customers_Table = commerceflow_analytics_Schema{[Name="dim_customers",Kind="Table"]}[Data]
+				in
+				    dim_customers_Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,59 @@
+// Baseline reconciliation for the imported CommerceFlow semantic model.
+// Run in DAX Query View; no report slicers are applied to this standalone query.
+// Expected values come from previously verified baseline results.
+EVALUATE
+VAR Checks =
+    UNION(
+        ROW("Check", "Rows: dim_customers", "Expected", 1000, "Actual", COUNTROWS('dim_customers'), "Tolerance", 0),
+        ROW("Check", "Rows: dim_date", "Expected", 1333, "Actual", COUNTROWS('dim_date'), "Tolerance", 0),
+        ROW("Check", "Rows: dim_products", "Expected", 20, "Actual", COUNTROWS('dim_products'), "Tolerance", 0),
+        ROW("Check", "Rows: fact_order_items", "Expected", 7414, "Actual", COUNTROWS('fact_order_items'), "Tolerance", 0),
+        ROW("Check", "Rows: fact_orders", "Expected", 3000, "Actual", COUNTROWS('fact_orders'), "Tolerance", 0),
+        ROW("Check", "Rows: fact_payments", "Expected", 3512, "Actual", COUNTROWS('fact_payments'), "Tolerance", 0),
+        ROW("Check", "Rows: fact_sessions", "Expected", 5000, "Actual", COUNTROWS('fact_sessions'), "Tolerance", 0),
+        ROW("Check", "Rows: mart_conversion_funnel", "Expected", 3629, "Actual", COUNTROWS('mart_conversion_funnel'), "Tolerance", 0),
+        ROW("Check", "Rows: mart_customer_analytics", "Expected", 1000, "Actual", COUNTROWS('mart_customer_analytics'), "Tolerance", 0),
+        ROW("Check", "Rows: mart_daily_sales", "Expected", 1333, "Actual", COUNTROWS('mart_daily_sales'), "Tolerance", 0),
+        ROW("Check", "Rows: mart_payment_performance", "Expected", 2093, "Actual", COUNTROWS('mart_payment_performance'), "Tolerance", 0),
+        ROW("Check", "Rows: mart_product_performance", "Expected", 20, "Actual", COUNTROWS('mart_product_performance'), "Tolerance", 0),
+        ROW("Check", "Total Orders", "Expected", 3000, "Actual", [Total Orders], "Tolerance", 0),
+        ROW("Check", "Purchased Orders", "Expected", 2001, "Actual", [Purchased Orders], "Tolerance", 0),
+        ROW("Check", "Cancelled Orders", "Expected", 495, "Actual", [Cancelled Orders], "Tolerance", 0),
+        ROW("Check", "Refunded Orders", "Expected", 512, "Actual", [Refunded Orders], "Tolerance", 0),
+        ROW("Check", "Purchasing Customers", "Expected", 871, "Actual", [Purchasing Customers], "Tolerance", 0),
+        ROW("Check", "Gross Collections", "Expected", 2705461.27, "Actual", [Gross Collections], "Tolerance", 0.01),
+        ROW("Check", "Total Refunds", "Expected", 666253.85, "Actual", [Total Refunds], "Tolerance", 0.01),
+        ROW("Check", "Net Collections", "Expected", 2039207.42, "Actual", [Net Collections], "Tolerance", 0.01),
+        ROW("Check", "Average Order Value", "Expected", 1352.05, "Actual", [Average Order Value], "Tolerance", 0.01),
+        ROW("Check", "Refund Rate", "Expected", 512.0 / 2001, "Actual", [Refund Rate], "Tolerance", 0.000001),
+        ROW("Check", "Cancellation Rate", "Expected", 495.0 / 3000, "Actual", [Cancellation Rate], "Tolerance", 0.000001),
+        ROW("Check", "Net Merchandise Sales", "Expected", 1878946.86, "Actual", [Net Merchandise Sales], "Tolerance", 0.01),
+        ROW("Check", "Repeat Customers", "Expected", 593, "Actual", [Repeat Customers], "Tolerance", 0),
+        ROW("Check", "Repeat Purchase Rate", "Expected", 593.0 / 871, "Actual", [Repeat Purchase Rate], "Tolerance", 0.000001),
+        ROW("Check", "Engaged Customers", "Expected", 989, "Actual", [Engaged Customers], "Tolerance", 0),
+        ROW("Check", "Payment Transactions", "Expected", 3512, "Actual", [Payment Transactions], "Tolerance", 0),
+        ROW("Check", "Successful Payments", "Expected", 2001, "Actual", [Successful Payments], "Tolerance", 0),
+        ROW("Check", "Failed Payments", "Expected", 495, "Actual", [Failed Payments], "Tolerance", 0),
+        ROW("Check", "Pending Payments", "Expected", 504, "Actual", [Pending Payments], "Tolerance", 0),
+        ROW("Check", "Refund Transactions", "Expected", 512, "Actual", [Refund Transactions], "Tolerance", 0),
+        ROW("Check", "Payment Gross Collections", "Expected", 2705461.27, "Actual", [Payment Gross Collections], "Tolerance", 0.01),
+        ROW("Check", "Payment Refunds", "Expected", 666253.85, "Actual", [Payment Refunds], "Tolerance", 0.01),
+        ROW("Check", "Payment Net Collections", "Expected", 2039207.42, "Actual", [Payment Net Collections], "Tolerance", 0.01),
+        ROW("Check", "Payment Success Rate", "Expected", 2001.0 / 2496, "Actual", [Payment Success Rate], "Tolerance", 0.000001),
+        ROW("Check", "Total Sessions", "Expected", 5000, "Actual", [Total Sessions], "Tolerance", 0),
+        ROW("Check", "Page View Sessions", "Expected", 5000, "Actual", [Page View Sessions], "Tolerance", 0),
+        ROW("Check", "Product View Sessions", "Expected", 4276, "Actual", [Product View Sessions], "Tolerance", 0),
+        ROW("Check", "Cart Sessions", "Expected", 3585, "Actual", [Cart Sessions], "Tolerance", 0),
+        ROW("Check", "Checkout Sessions", "Expected", 3198, "Actual", [Checkout Sessions], "Tolerance", 0),
+        ROW("Check", "Converted Sessions", "Expected", 2001, "Actual", [Converted Sessions], "Tolerance", 0),
+        ROW("Check", "Session Conversion Rate", "Expected", 2001.0 / 5000, "Actual", [Session Conversion Rate], "Tolerance", 0.000001)
+    )
+RETURN
+    ADDCOLUMNS(
+        Checks,
+        "Status", IF(
+            NOT ISBLANK([Actual]) && ABS([Actual] - [Expected]) <= [Tolerance],
+            "PASS", "FAIL"
+        )
+    )
+ORDER BY [Status], [Check]

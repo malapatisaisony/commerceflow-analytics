@@ -1,0 +1,298 @@
+table mart_payment_performance
+	lineageTag: 8b13e593-3ecb-459b-954e-a80ebc976d5e
+
+	column payment_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b64e347-2892-416f-8a33-d7f4c6e0821d
+		summarizeBy: sum
+		sourceColumn: payment_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: beec228c-247a-41bb-bb57-42afd48b2127
+		summarizeBy: none
+		sourceColumn: payment_date
+
+		variation Variation
+			isDefault
+			relationship: 69996757-57bb-4dd0-9d46-381384b5b755
+			defaultHierarchy: LocalDateTable_d482a158-4826-46b6-923c-eb06960a9193.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2183e441-be4c-453d-b21a-fec1af2368e4
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 09a96abd-1267-461a-9fee-380d759b268c
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 95dfc488-b2ef-4244-b2b9-39304e1a1b26
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: ed15abcc-a3e6-45a1-89ec-8e5f21ed4144
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: 14da080c-8f17-413e-9622-47dd514eb892
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_year
+		dataType: int64
+		formatString: 0
+		lineageTag: b7414fa9-b73c-4d6e-b7c2-dea89b658f20
+		summarizeBy: sum
+		sourceColumn: iso_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 5419743c-288f-4ec0-aef4-0dda287015a6
+		summarizeBy: sum
+		sourceColumn: iso_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: b248e224-b082-48fe-8dcf-797e794fd1db
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 80a39217-7d0a-42c2-9daa-aa6e1767e582
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 4b730857-01e4-4099-9364-1477bfcf7d7d
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: b4bc71de-e2fe-47ed-9777-1c83ffd7c21c
+		summarizeBy: sum
+		sourceColumn: total_transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column successful_transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cce5ddf-029a-4c7d-82ff-1cafbd024a97
+		summarizeBy: sum
+		sourceColumn: successful_transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: 111f534c-0efb-4570-95c1-b6ae621ff180
+		summarizeBy: sum
+		sourceColumn: refund_transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column failed_transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f9c1af9-f77d-443a-a15e-1a5ed8e2638e
+		summarizeBy: sum
+		sourceColumn: failed_transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column pending_transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f55d29c-b007-43d4-948f-53ed457693e0
+		summarizeBy: sum
+		sourceColumn: pending_transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolved_payment_attempts
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c0c1c0c-2021-4b0d-a211-1b45889dab53
+		summarizeBy: sum
+		sourceColumn: resolved_payment_attempts
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: de652896-686f-4bfd-93ba-15f8db7e6f14
+		summarizeBy: sum
+		sourceColumn: unique_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column unique_customers
+		dataType: int64
+		formatString: 0
+		lineageTag: fbcfc833-67e3-46f7-b82d-ef0a0b89f790
+		summarizeBy: sum
+		sourceColumn: unique_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_collected_amount
+		dataType: double
+		lineageTag: f556fe39-f43f-4351-a07f-f74b00b49a99
+		summarizeBy: sum
+		sourceColumn: gross_collected_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column refunded_amount
+		dataType: double
+		lineageTag: 58c55ebd-5850-42b9-970c-a0d375248f9a
+		summarizeBy: sum
+		sourceColumn: refunded_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_collected_amount
+		dataType: double
+		lineageTag: 74cf37ad-91a1-4780-8cbd-015798f57e85
+		summarizeBy: sum
+		sourceColumn: net_collected_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column failed_payment_amount
+		dataType: double
+		lineageTag: c14989fb-6f0a-4066-b263-e54f512a2672
+		summarizeBy: sum
+		sourceColumn: failed_payment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pending_payment_amount
+		dataType: double
+		lineageTag: f1fd806a-43dd-443e-a32c-206725cb4328
+		summarizeBy: sum
+		sourceColumn: pending_payment_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_success_rate
+		dataType: double
+		lineageTag: 1df01a18-c5db-4474-be93-a04c998742af
+		summarizeBy: sum
+		sourceColumn: payment_success_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_failure_rate
+		dataType: double
+		lineageTag: 0705e96c-923f-4810-bd44-3c4c081c4729
+		summarizeBy: sum
+		sourceColumn: payment_failure_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_successful_payment
+		dataType: double
+		lineageTag: ce7c55b6-5009-42fe-846c-176b164f510e
+		summarizeBy: sum
+		sourceColumn: average_successful_payment
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_refund_amount
+		dataType: double
+		lineageTag: 59f57d3a-20e5-4ccf-8f8c-523aeb09da1f
+		summarizeBy: sum
+		sourceColumn: average_refund_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column refund_to_collection_ratio
+		dataType: double
+		lineageTag: 85bf271a-dde2-475c-bafb-36b7cebd1a5d
+		summarizeBy: sum
+		sourceColumn: refund_to_collection_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition mart_payment_performance = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"commerceflow-analytics_Database" = Source{[Name="commerceflow-analytics",Kind="Database"]}[Data],
+				    commerceflow_analytics_Schema = #"commerceflow-analytics_Database"{[Name="commerceflow_analytics",Kind="Schema"]}[Data],
+				    mart_payment_performance_Table = commerceflow_analytics_Schema{[Name="mart_payment_performance",Kind="Table"]}[Data]
+				in
+				    mart_payment_performance_Table
+
+	annotation PBI_ResultType = Table

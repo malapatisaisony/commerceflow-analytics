@@ -38,3 +38,14 @@ dbt/profiles.yml
 Thumbs.db
 # dbt local user metadata
 dbt/.user.yml
+
+# Power BI backups and local caches
+
+/CommerceFlow_PowerBI.zip
+/dashboards/CommerceFlow_Analytics.pbix
+/dashboards/CommerceFlow_Analytics.pbip
+/dashboards/CommerceFlow_Analytics.Report/
+/dashboards/CommerceFlow_Analytics.SemanticModel/
+/dashboards/**/.pbi/
+/dashboards/**/*.pbix
+/dashboards/**/*.abf

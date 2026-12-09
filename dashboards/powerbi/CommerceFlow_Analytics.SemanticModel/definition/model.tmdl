@@ -1,0 +1,56 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	maxParallelismPerRefresh: 1
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_customers","dim_date","dim_products","fact_order_items","fact_orders","fact_payments","fact_sessions","mart_conversion_funnel","mart_customer_analytics","mart_daily_sales","mart_payment_performance","mart_product_performance"]
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table dim_customers
+ref table DateTableTemplate_2d2f8426-3cf7-44a8-a925-4c92968244a7
+ref table LocalDateTable_67754c29-5642-4380-a0eb-7e1a14e872ca
+ref table LocalDateTable_bd527545-5581-4911-b403-6cec70a997d1
+ref table dim_date
+ref table dim_products
+ref table LocalDateTable_516c6fd7-32ec-4710-af35-b2fbfffe370f
+ref table LocalDateTable_094dbc7e-81bd-4e81-ae86-6369aeb2f733
+ref table fact_order_items
+ref table LocalDateTable_fa23b508-fc2f-4a8e-a8ba-af20f3e5e616
+ref table LocalDateTable_73242034-3530-48ac-bc2f-80e5f231edb7
+ref table fact_orders
+ref table LocalDateTable_766445f0-fee7-4ed5-b63e-9106655a868a
+ref table LocalDateTable_41fc7979-6636-4bc9-9d94-5d45bb54da5c
+ref table LocalDateTable_1e4a268f-443f-499e-b244-34c42930e730
+ref table LocalDateTable_b638faac-b78e-4fcc-bfb5-a645018334eb
+ref table LocalDateTable_9bf41e5e-ec77-4582-9af4-892ec405e894
+ref table fact_payments
+ref table LocalDateTable_e3285268-2b86-4ef3-a266-ba4c88b9475d
+ref table LocalDateTable_08279b16-3ee4-4b8c-990a-d0119692c860
+ref table fact_sessions
+ref table LocalDateTable_8746f823-2ff8-4755-a431-a12c6f0a3adb
+ref table LocalDateTable_cb0ac67f-846a-4325-96e2-94e8b80b1224
+ref table LocalDateTable_4891da04-491d-43da-b09d-ac2b52339ac1
+ref table mart_conversion_funnel
+ref table LocalDateTable_e0b3b1f2-84ea-49d4-87c3-d0075ae33b05
+ref table mart_customer_analytics
+ref table LocalDateTable_c2cc0c36-498d-406e-912d-db122e72516a
+ref table LocalDateTable_5acac456-87ab-4831-b513-b23f6c96be75
+ref table LocalDateTable_856439ba-c03b-40d6-8120-d9106d5c5fc1
+ref table LocalDateTable_7750c4c6-af25-4875-b6bb-b550d5c895aa
+ref table LocalDateTable_f7b30485-b04e-461e-bf92-839cc1956741
+ref table LocalDateTable_b6be9342-60bd-4d50-a1d2-b3020cc51579
+ref table mart_daily_sales
+ref table LocalDateTable_b0ec1bfa-717e-44c0-813b-d0dc86fe91c8
+ref table mart_payment_performance
+ref table LocalDateTable_d482a158-4826-46b6-923c-eb06960a9193
+ref table mart_product_performance
+
+ref cultureInfo en-US

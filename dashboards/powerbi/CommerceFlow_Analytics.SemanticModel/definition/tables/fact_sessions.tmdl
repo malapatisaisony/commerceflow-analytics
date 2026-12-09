@@ -1,0 +1,355 @@
+table fact_sessions
+	lineageTag: 853dc76a-9d7c-4827-bdb7-601bd7399940
+
+	measure 'Total Sessions' = SUM(fact_sessions[session_count])
+		formatString: #,0
+		lineageTag: e6a17580-6c76-54bb-8a6e-4aebd9f54eb4
+
+	measure 'Page View Sessions' = SUM(fact_sessions[page_view_session_count])
+		formatString: #,0
+		lineageTag: a1ee0739-17d4-5cf8-85e4-0a0c0b29d602
+
+	measure 'Product View Sessions' = SUM(fact_sessions[product_view_session_count])
+		formatString: #,0
+		lineageTag: 30dd1223-a674-5f3f-8f26-072a53f4cb09
+
+	measure 'Cart Sessions' = SUM(fact_sessions[cart_session_count])
+		formatString: #,0
+		lineageTag: efd500dd-8757-5e22-8330-a1f0a991d514
+
+	measure 'Checkout Sessions' = SUM(fact_sessions[checkout_session_count])
+		formatString: #,0
+		lineageTag: 21049e30-eb87-522e-a0fd-eee966376f84
+
+	measure 'Converted Sessions' = SUM(fact_sessions[converted_session_count])
+		formatString: #,0
+		lineageTag: 15af2b6a-ac19-581c-98f4-64c90d2c3071
+
+	measure 'Abandoned Cart Sessions' = SUM(fact_sessions[abandoned_cart_session_count])
+		formatString: #,0
+		lineageTag: 061ee730-a0c0-5e36-92f6-a51b3d5df341
+
+	measure 'Abandoned Checkout Sessions' = SUM(fact_sessions[abandoned_checkout_session_count])
+		formatString: #,0
+		lineageTag: cbb70b3e-b150-53e1-95f4-7c0c35085de5
+
+	measure 'Session Conversion Rate' = DIVIDE([Converted Sessions], [Total Sessions], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c7d46565-827c-555e-9f05-f21bdb77c3be
+
+	measure 'Cart Abandonment Rate' = DIVIDE([Abandoned Cart Sessions], [Cart Sessions], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a378af9c-d01b-580d-8005-6b11a57a97ff
+
+	measure 'Checkout Abandonment Rate' = DIVIDE([Abandoned Checkout Sessions], [Checkout Sessions], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7619abbe-202b-5494-8c5c-fafab7ff11cc
+
+	/// Distinct customers with at least one session in selected period.
+	measure 'Engaged Customers' = DISTINCTCOUNT(fact_sessions[customer_id])
+		formatString: #,0
+		lineageTag: 264eb3d0-453e-5bd0-aa6f-a223ac27b61b
+
+	column session_id
+		dataType: string
+		lineageTag: a176c665-b671-41d7-b4f4-f8c4f6d17ef0
+		summarizeBy: none
+		sourceColumn: session_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 72d0f7c6-b9a5-4c21-b5ad-09923b819e47
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b314514-f0c0-4c4b-97ec-dbce139b256d
+		summarizeBy: none
+		sourceColumn: session_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_order_id
+		dataType: string
+		lineageTag: b6518a10-4aca-49c8-9cb0-bb1603db24ea
+		summarizeBy: none
+		sourceColumn: purchase_order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c3745ed5-0ede-4a89-a68a-dfad4d063d28
+		summarizeBy: none
+		sourceColumn: session_date
+
+		variation Variation
+			isDefault
+			relationship: adac4e89-5047-4ecf-a7fb-af58250d1adb
+			defaultHierarchy: LocalDateTable_8746f823-2ff8-4755-a431-a12c6f0a3adb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column session_start_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7d1fa7b1-8811-4575-ac9b-879fb6516cb9
+		summarizeBy: none
+		sourceColumn: session_start_timestamp
+
+		variation Variation
+			isDefault
+			relationship: affd0d36-0587-4427-959c-136377a3f2bc
+			defaultHierarchy: LocalDateTable_cb0ac67f-846a-4325-96e2-94e8b80b1224.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_end_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bf86ff5f-bf6e-4025-bcd5-25dcd45a80f7
+		summarizeBy: none
+		sourceColumn: session_end_timestamp
+
+		variation Variation
+			isDefault
+			relationship: accc91a1-5df4-4576-84b1-b9302829b278
+			defaultHierarchy: LocalDateTable_4891da04-491d-43da-b09d-ac2b52339ac1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_duration_seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 16c1a674-9faf-4410-8742-55c76692ac4b
+		summarizeBy: sum
+		sourceColumn: session_duration_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_type
+		dataType: string
+		lineageTag: 2faefe24-2aa4-4f20-b378-163d1d306af7
+		summarizeBy: none
+		sourceColumn: device_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column traffic_source
+		dataType: string
+		lineageTag: 493eab0b-431e-4158-b316-d37df72a5546
+		summarizeBy: none
+		sourceColumn: traffic_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d9a7c533-c861-4b0b-8ac1-00610fa9d64e
+		summarizeBy: sum
+		sourceColumn: event_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column page_view_count
+		dataType: int64
+		formatString: 0
+		lineageTag: cefab555-c855-4a76-a4c3-f79badd24e49
+		summarizeBy: sum
+		sourceColumn: page_view_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_view_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fd240a6-66c9-4b18-9e2c-82ea2ca0c5b6
+		summarizeBy: sum
+		sourceColumn: product_view_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column add_to_cart_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 92d4ed40-0add-4aa6-89b2-f4799b955e0f
+		summarizeBy: sum
+		sourceColumn: add_to_cart_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column checkout_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 28bbea85-19af-4660-8c2a-0485e0317fe8
+		summarizeBy: sum
+		sourceColumn: checkout_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f1c95132-87b6-40ee-a7fd-a0cf4c1e60d6
+		summarizeBy: sum
+		sourceColumn: purchase_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_page_view
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e9b85ad5-b222-4f37-a324-229b958a8d6b
+		summarizeBy: none
+		sourceColumn: has_page_view
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_product_view
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d76154bd-5aac-4ae9-88d2-34b3f4549452
+		summarizeBy: none
+		sourceColumn: has_product_view
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_add_to_cart
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1677f09a-624c-42a2-b998-cc6cd6df33fa
+		summarizeBy: none
+		sourceColumn: has_add_to_cart
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_checkout
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 015ede70-41c6-4fd1-b953-47b617a21761
+		summarizeBy: none
+		sourceColumn: has_checkout
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_purchase
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 87bad191-17d0-4813-bb15-ca973d50be31
+		summarizeBy: none
+		sourceColumn: has_purchase
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_cart_abandoned
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bde42052-b534-4976-ae21-475fc8a09d12
+		summarizeBy: none
+		sourceColumn: is_cart_abandoned
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_checkout_abandoned
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b4c299c5-c3c6-4a7c-8dd8-03c9be89649a
+		summarizeBy: none
+		sourceColumn: is_checkout_abandoned
+
+		annotation SummarizationSetBy = Automatic
+
+	column session_count
+		dataType: int64
+		formatString: 0
+		lineageTag: dbd99a97-74f7-4180-9fde-c9c3b2199481
+		summarizeBy: sum
+		sourceColumn: session_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column page_view_session_count
+		dataType: int64
+		formatString: 0
+		lineageTag: aa653dbe-3066-4969-82ca-b0b884e214e5
+		summarizeBy: sum
+		sourceColumn: page_view_session_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_view_session_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 900a3e7e-7533-46f5-9102-a8adc6d544d2
+		summarizeBy: sum
+		sourceColumn: product_view_session_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column cart_session_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e7b5d66-31d2-4b81-a020-43f3ee7d7023
+		summarizeBy: sum
+		sourceColumn: cart_session_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column checkout_session_count
+		dataType: int64
+		formatString: 0
+		lineageTag: decc7c55-e54f-4742-b77b-85687fd3c366
+		summarizeBy: sum
+		sourceColumn: checkout_session_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column converted_session_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e683101-5761-4cee-b498-3b38681a35f3
+		summarizeBy: sum
+		sourceColumn: converted_session_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column abandoned_cart_session_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 56614d15-550e-4234-bb29-087b2859bc64
+		summarizeBy: sum
+		sourceColumn: abandoned_cart_session_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column abandoned_checkout_session_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e598837a-de34-4b8c-a38b-557af29d11a6
+		summarizeBy: sum
+		sourceColumn: abandoned_checkout_session_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_sessions = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"commerceflow-analytics_Database" = Source{[Name="commerceflow-analytics",Kind="Database"]}[Data],
+				    commerceflow_analytics_Schema = #"commerceflow-analytics_Database"{[Name="commerceflow_analytics",Kind="Schema"]}[Data],
+				    fact_sessions_Table = commerceflow_analytics_Schema{[Name="fact_sessions",Kind="Table"]}[Data]
+				in
+				    fact_sessions_Table
+
+	annotation PBI_ResultType = Table

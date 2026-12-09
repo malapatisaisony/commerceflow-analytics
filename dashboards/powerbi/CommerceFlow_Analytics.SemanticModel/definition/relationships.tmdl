@@ -1,0 +1,160 @@
+relationship 46028e04-8ca2-4bd3-b398-27363616f4fd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customers.signup_date
+	toColumn: LocalDateTable_67754c29-5642-4380-a0eb-7e1a14e872ca.Date
+
+relationship aa9b323e-0658-4552-b607-21787ae54e54
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customers.updated_at
+	toColumn: LocalDateTable_bd527545-5581-4911-b403-6cec70a997d1.Date
+
+relationship cebf6ed2-6c34-44a6-8275-f27ddae2674d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_products.created_at
+	toColumn: LocalDateTable_516c6fd7-32ec-4710-af35-b2fbfffe370f.Date
+
+relationship e8ca6182-5737-4aa0-9f1d-6c2edce4b4b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_products.updated_at
+	toColumn: LocalDateTable_094dbc7e-81bd-4e81-ae86-6369aeb2f733.Date
+
+relationship 983906b9-cf85-4c36-b530-b0a4149f5dfe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_order_items.order_timestamp
+	toColumn: LocalDateTable_fa23b508-fc2f-4a8e-a8ba-af20f3e5e616.Date
+
+relationship 04c32ac1-19bb-4c55-8749-167d2580b194
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_order_items.order_date
+	toColumn: LocalDateTable_73242034-3530-48ac-bc2f-80e5f231edb7.Date
+
+relationship 118aef5a-0372-4dcb-bf6f-21a546e2bf6b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.order_timestamp
+	toColumn: LocalDateTable_766445f0-fee7-4ed5-b63e-9106655a868a.Date
+
+relationship 39df8020-9e37-4cfd-b99a-3e19a8339ec6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.order_date
+	toColumn: LocalDateTable_41fc7979-6636-4bc9-9d94-5d45bb54da5c.Date
+
+relationship 9075d4b8-a7c6-4d49-8773-1574d49867fc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.first_payment_timestamp
+	toColumn: LocalDateTable_1e4a268f-443f-499e-b244-34c42930e730.Date
+
+relationship 6d34aa49-dae0-49fd-bf2d-aaf213794b0a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.latest_payment_timestamp
+	toColumn: LocalDateTable_b638faac-b78e-4fcc-bfb5-a645018334eb.Date
+
+relationship f82098f1-9f51-4768-9285-d59f03bdf40a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.updated_at
+	toColumn: LocalDateTable_9bf41e5e-ec77-4582-9af4-892ec405e894.Date
+
+relationship 458728fe-c053-458a-8d4d-83e90e6a0116
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_payments.payment_timestamp
+	toColumn: LocalDateTable_e3285268-2b86-4ef3-a266-ba4c88b9475d.Date
+
+relationship 971052c7-f7a5-4333-83c6-5e5b2524d382
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_payments.payment_date
+	toColumn: LocalDateTable_08279b16-3ee4-4b8c-990a-d0119692c860.Date
+
+relationship adac4e89-5047-4ecf-a7fb-af58250d1adb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_sessions.session_date
+	toColumn: LocalDateTable_8746f823-2ff8-4755-a431-a12c6f0a3adb.Date
+
+relationship affd0d36-0587-4427-959c-136377a3f2bc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_sessions.session_start_timestamp
+	toColumn: LocalDateTable_cb0ac67f-846a-4325-96e2-94e8b80b1224.Date
+
+relationship accc91a1-5df4-4576-84b1-b9302829b278
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_sessions.session_end_timestamp
+	toColumn: LocalDateTable_4891da04-491d-43da-b09d-ac2b52339ac1.Date
+
+relationship b5872a70-b9d3-45f7-be55-c8d015d72323
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_conversion_funnel.session_date
+	toColumn: LocalDateTable_e0b3b1f2-84ea-49d4-87c3-d0075ae33b05.Date
+
+relationship 0c057505-612a-4a3f-b375-71b030ed00d8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_customer_analytics.signup_date
+	toColumn: LocalDateTable_c2cc0c36-498d-406e-912d-db122e72516a.Date
+
+relationship ea849bca-7fe6-41c0-9d4b-722f1a5001a6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_customer_analytics.as_of_date
+	toColumn: LocalDateTable_5acac456-87ab-4831-b513-b23f6c96be75.Date
+
+relationship be111f3d-d8cb-4f3c-a59d-f36ec4f96ffc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_customer_analytics.first_purchase_date
+	toColumn: LocalDateTable_856439ba-c03b-40d6-8120-d9106d5c5fc1.Date
+
+relationship db37f3cc-9349-4f92-9b6f-bb5f74cda176
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_customer_analytics.last_purchase_date
+	toColumn: LocalDateTable_7750c4c6-af25-4875-b6bb-b550d5c895aa.Date
+
+relationship 5692c649-c131-4f58-ad21-c7465e87973c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_customer_analytics.first_session_date
+	toColumn: LocalDateTable_f7b30485-b04e-461e-bf92-839cc1956741.Date
+
+relationship 984070c8-e77e-42b8-a139-8a3573ae3832
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_customer_analytics.last_session_date
+	toColumn: LocalDateTable_b6be9342-60bd-4d50-a1d2-b3020cc51579.Date
+
+relationship 2c87432a-69bf-485c-a983-4c70135bf844
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_daily_sales.calendar_date
+	toColumn: LocalDateTable_b0ec1bfa-717e-44c0-813b-d0dc86fe91c8.Date
+
+relationship 69996757-57bb-4dd0-9d46-381384b5b755
+	joinOnDateBehavior: datePartOnly
+	fromColumn: mart_payment_performance.payment_date
+	toColumn: LocalDateTable_d482a158-4826-46b6-923c-eb06960a9193.Date
+
+relationship AutoDetected_d839d0e3-d4b4-423d-a243-dc1cafb8412e
+	fromColumn: fact_order_items.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship AutoDetected_1224380f-09db-4df2-b7f0-7f02cd28fa88
+	fromColumn: fact_orders.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship AutoDetected_fa2e9c5b-49d3-49bb-af27-36a9a6608d6a
+	fromColumn: fact_payments.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship AutoDetected_a8d958bb-7c20-4b1b-8c29-985815610197
+	fromColumn: fact_sessions.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship AutoDetected_5634bde7-e86d-4ef6-b7aa-7d67cbf61422
+	fromColumn: fact_order_items.product_id
+	toColumn: dim_products.product_id
+
+relationship 1e49cc7f-7291-8d5e-48a4-be358dc2bb55
+	fromColumn: fact_orders.order_date_key
+	toColumn: dim_date.date_key
+
+relationship 8bc2adc2-3ba8-d0f8-c2cc-2a09698bf0cf
+	fromColumn: fact_order_items.order_date_key
+	toColumn: dim_date.date_key
+
+relationship 86e1f3bc-0965-b590-ae53-a4954965e141
+	fromColumn: fact_payments.payment_date_key
+	toColumn: dim_date.date_key
+
+relationship ac8dd82f-de38-c2c9-6cbb-29594571813b
+	fromColumn: fact_sessions.session_date_key
+	toColumn: dim_date.date_key

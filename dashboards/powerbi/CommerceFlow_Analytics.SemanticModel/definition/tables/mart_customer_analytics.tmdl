@@ -1,0 +1,449 @@
+table mart_customer_analytics
+	lineageTag: a30641a9-7ffd-4587-81b0-5ad2c00d61ec
+
+	column customer_id
+		dataType: string
+		lineageTag: 8d1de770-d370-4300-b56b-ae0abd180522
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: da683d5f-950a-4488-a3d8-d14233209854
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column signup_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d44434f9-9fde-4ef1-ae6b-05ac23b14ba8
+		summarizeBy: none
+		sourceColumn: signup_date
+
+		variation Variation
+			isDefault
+			relationship: 0c057505-612a-4a3f-b375-71b030ed00d8
+			defaultHierarchy: LocalDateTable_c2cc0c36-498d-406e-912d-db122e72516a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column country
+		dataType: string
+		lineageTag: 99ba52e7-bbe5-4d68-91a6-3c4b9e303ef7
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: d61db3c9-90cf-4cb6-a18e-9c7f89d52227
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: 5cf8f7b6-8859-41d8-b9e2-651aedf8dc3b
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column as_of_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: baa71433-c58c-40c9-835d-2e14bdd841c3
+		summarizeBy: none
+		sourceColumn: as_of_date
+
+		variation Variation
+			isDefault
+			relationship: ea849bca-7fe6-41c0-9d4b-722f1a5001a6
+			defaultHierarchy: LocalDateTable_5acac456-87ab-4831-b513-b23f6c96be75.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column total_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f14cff3-7cd0-47a3-ad6e-9d4c370b67d3
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 82c8d26f-f8e3-4c3a-8aa6-b09214836c4f
+		summarizeBy: sum
+		sourceColumn: purchase_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column refunded_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a698e3a-1509-4e3e-8171-a166d3d24350
+		summarizeBy: sum
+		sourceColumn: refunded_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancelled_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: d69e4504-c4a6-4c31-881b-e7c526312b8b
+		summarizeBy: sum
+		sourceColumn: cancelled_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column pending_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c044f4c-0d1b-4735-9df2-142a352bf836
+		summarizeBy: sum
+		sourceColumn: pending_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1912e685-badd-446b-977e-12e8a9eaddb3
+		summarizeBy: none
+		sourceColumn: first_purchase_date
+
+		variation Variation
+			isDefault
+			relationship: be111f3d-d8cb-4f3c-a59d-f36ec4f96ffc
+			defaultHierarchy: LocalDateTable_856439ba-c03b-40d6-8120-d9106d5c5fc1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 12086d2c-d773-4715-9ad0-7c76361d85e0
+		summarizeBy: none
+		sourceColumn: last_purchase_date
+
+		variation Variation
+			isDefault
+			relationship: db37f3cc-9349-4f92-9b6f-bb5f74cda176
+			defaultHierarchy: LocalDateTable_7750c4c6-af25-4875-b6bb-b550d5c895aa.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column purchased_order_amount
+		dataType: double
+		lineageTag: 407d5d74-1971-48a5-9848-5c4597fed8c7
+		summarizeBy: sum
+		sourceColumn: purchased_order_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column purchased_merchandise_amount
+		dataType: double
+		lineageTag: 9fb1b852-25a9-4231-8ea2-8646661b041e
+		summarizeBy: sum
+		sourceColumn: purchased_merchandise_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_purchased_merchandise
+		dataType: double
+		lineageTag: e8da141e-de9e-4221-bf57-b1261771a80e
+		summarizeBy: sum
+		sourceColumn: net_purchased_merchandise
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_collected_amount
+		dataType: double
+		lineageTag: 06e068d5-17a7-425b-b529-f37e215b8804
+		summarizeBy: sum
+		sourceColumn: gross_collected_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column refunded_amount
+		dataType: double
+		lineageTag: 56f45cf4-9c6e-4eca-a1f7-6ead8a20c47a
+		summarizeBy: sum
+		sourceColumn: refunded_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_collected_amount
+		dataType: double
+		lineageTag: 8b95e25b-9948-40c6-9b7e-c275a328b3fe
+		summarizeBy: sum
+		sourceColumn: net_collected_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: 40af7e94-ecea-4319-a9d8-56f9b855d0a5
+		summarizeBy: sum
+		sourceColumn: total_sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_events
+		dataType: int64
+		formatString: 0
+		lineageTag: 32cb2522-f0cf-4508-af3d-c7ed2e63bd7b
+		summarizeBy: sum
+		sourceColumn: total_events
+
+		annotation SummarizationSetBy = Automatic
+
+	column cart_sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b17479e-b6ad-458e-b775-d501c3aeb30e
+		summarizeBy: sum
+		sourceColumn: cart_sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column checkout_sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: 5657cfcc-cd53-4921-8dbd-3121cdffd728
+		summarizeBy: sum
+		sourceColumn: checkout_sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column converted_sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: e97e7d16-3822-4d59-91b0-8e748c5ecf09
+		summarizeBy: sum
+		sourceColumn: converted_sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column abandoned_cart_sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: 847010bc-5c92-46ec-98d8-c3a336f8e349
+		summarizeBy: sum
+		sourceColumn: abandoned_cart_sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column abandoned_checkout_sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f092445-dc9e-4f97-8887-eb08f7fc1f93
+		summarizeBy: sum
+		sourceColumn: abandoned_checkout_sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_session_duration_seconds
+		dataType: int64
+		formatString: 0
+		lineageTag: ca6c8c3b-ef9f-43ea-b1ee-7d2b50c492ea
+		summarizeBy: sum
+		sourceColumn: total_session_duration_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_session_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 19acff28-f408-43d4-bf0e-5d6d560d9c32
+		summarizeBy: none
+		sourceColumn: first_session_date
+
+		variation Variation
+			isDefault
+			relationship: 5692c649-c131-4f58-ad21-c7465e87973c
+			defaultHierarchy: LocalDateTable_f7b30485-b04e-461e-bf92-839cc1956741.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_session_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5d51cc7f-631e-4283-b253-d7bdf3472a4a
+		summarizeBy: none
+		sourceColumn: last_session_date
+
+		variation Variation
+			isDefault
+			relationship: 984070c8-e77e-42b8-a139-8a3573ae3832
+			defaultHierarchy: LocalDateTable_b6be9342-60bd-4d50-a1d2-b3020cc51579.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column historical_customer_value
+		dataType: double
+		lineageTag: 838d60ad-a0ce-49b7-a1ee-0d1638b6621c
+		summarizeBy: sum
+		sourceColumn: historical_customer_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_order_value
+		dataType: double
+		lineageTag: 2da94205-1edd-40a9-b6ab-33e689e29b69
+		summarizeBy: sum
+		sourceColumn: average_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column customer_tenure_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 6452ff5c-9f51-484f-9e2b-2aa8dfb45c48
+		summarizeBy: sum
+		sourceColumn: customer_tenure_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_since_last_purchase
+		dataType: int64
+		formatString: 0
+		lineageTag: 52a0358e-77c2-4032-bb87-d68bef5ea3fc
+		summarizeBy: sum
+		sourceColumn: days_since_last_purchase
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_since_last_session
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d9fbc3a-191f-41aa-8bca-e8c230601cb9
+		summarizeBy: sum
+		sourceColumn: days_since_last_session
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_session_duration_seconds
+		dataType: double
+		lineageTag: 2a0af230-5313-49bc-b923-5c9afbddc28b
+		summarizeBy: sum
+		sourceColumn: average_session_duration_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column conversion_rate
+		dataType: double
+		lineageTag: ba8e3b3b-ac0c-4202-90f8-184d49a3837a
+		summarizeBy: sum
+		sourceColumn: conversion_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_refund_rate
+		dataType: double
+		lineageTag: 36a73392-ad68-467b-af6a-75edae632544
+		summarizeBy: sum
+		sourceColumn: order_refund_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_purchasing_customer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bf124087-a9fc-485f-ad7b-f2699e993811
+		summarizeBy: none
+		sourceColumn: is_purchasing_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_repeat_customer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2dae91db-e744-4ea4-9805-a1a3fd53b17f
+		summarizeBy: none
+		sourceColumn: is_repeat_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_engaged_customer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1514d74b-2521-490e-9bb1-4effa88e28e0
+		summarizeBy: none
+		sourceColumn: is_engaged_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_behavior_segment
+		dataType: string
+		lineageTag: 8aabf988-89be-4649-9d4d-03b0b8b76553
+		summarizeBy: none
+		sourceColumn: purchase_behavior_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_value_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: fcfe72ac-f876-4370-93b8-62219fed5daf
+		summarizeBy: sum
+		sourceColumn: customer_value_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	partition mart_customer_analytics = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"commerceflow-analytics_Database" = Source{[Name="commerceflow-analytics",Kind="Database"]}[Data],
+				    commerceflow_analytics_Schema = #"commerceflow-analytics_Database"{[Name="commerceflow_analytics",Kind="Schema"]}[Data],
+				    mart_customer_analytics_Table = commerceflow_analytics_Schema{[Name="mart_customer_analytics",Kind="Table"]}[Data]
+				in
+				    mart_customer_analytics_Table
+
+	annotation PBI_ResultType = Table

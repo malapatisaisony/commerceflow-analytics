@@ -1,0 +1,348 @@
+table mart_daily_sales
+	lineageTag: 781cdcbd-0987-40ca-adf3-fde856b0ae69
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 467590b1-eef8-425a-98af-af0c812ae73a
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5aab2aa5-7fc9-4861-b46e-b86d87581538
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+		variation Variation
+			isDefault
+			relationship: 2c87432a-69bf-485c-a983-4c70135bf844
+			defaultHierarchy: LocalDateTable_b0ec1bfa-717e-44c0-813b-d0dc86fe91c8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: e02365a4-8078-4e2e-97fa-20d93edb8627
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: fc2df14c-8753-4422-a076-3f6c26a90164
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: d1fd41db-c9bd-4fed-bc78-8a4d341cc094
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: f7715078-3e45-4306-b3b3-99f81c74014f
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: a11765bd-3df8-450f-a892-2b77a1574563
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 370fa85b-d9f6-4089-aa86-a71471371b36
+		summarizeBy: sum
+		sourceColumn: iso_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 744d936e-bdd3-4646-af00-acefb89376f9
+		summarizeBy: sum
+		sourceColumn: iso_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 6a83ffca-bafa-4e6b-8f5c-8c499f668b9e
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7017a288-543e-4121-983e-15b66be2c79e
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c976d6e-2c97-4ce6-a398-e145fc9cdfeb
+		summarizeBy: sum
+		sourceColumn: total_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ba78386-0a18-43f0-b9a1-24d7498926f0
+		summarizeBy: sum
+		sourceColumn: purchase_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column refunded_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 1aa7cb88-a78e-4db2-85a6-1a58d5425469
+		summarizeBy: sum
+		sourceColumn: refunded_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancelled_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ae849cb-0682-4045-818a-7ad2d27df0fe
+		summarizeBy: sum
+		sourceColumn: cancelled_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column pending_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 621333e2-beac-4041-b7e8-7ac21c99b24f
+		summarizeBy: sum
+		sourceColumn: pending_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordering_customers
+		dataType: int64
+		formatString: 0
+		lineageTag: 626c3998-8061-46d1-988a-2715152b36ef
+		summarizeBy: sum
+		sourceColumn: ordering_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_units_ordered
+		dataType: int64
+		formatString: 0
+		lineageTag: f63467f2-670d-48f0-9ee0-a5495b4c5eb9
+		summarizeBy: sum
+		sourceColumn: total_units_ordered
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_merchandise_amount
+		dataType: double
+		lineageTag: 8cb13d74-1234-4a2c-a4b9-285b4f50db7f
+		summarizeBy: sum
+		sourceColumn: gross_merchandise_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_discount_amount
+		dataType: double
+		lineageTag: 5a18fcdc-d590-4bac-b31f-b39d19039a1e
+		summarizeBy: sum
+		sourceColumn: total_discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_merchandise_amount
+		dataType: double
+		lineageTag: d5827efd-25b6-4599-bb91-1c018f14be1b
+		summarizeBy: sum
+		sourceColumn: net_merchandise_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column purchased_merchandise_amount
+		dataType: double
+		lineageTag: 2f78a2e5-df6e-441b-b51e-0921af4e5630
+		summarizeBy: sum
+		sourceColumn: purchased_merchandise_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column refunded_merchandise_amount
+		dataType: double
+		lineageTag: fd0c7ac3-fe76-4133-917a-a0b5a377393f
+		summarizeBy: sum
+		sourceColumn: refunded_merchandise_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_purchased_merchandise
+		dataType: double
+		lineageTag: f105bd8d-3d23-4a5c-be4a-2bb2dbe72e3a
+		summarizeBy: sum
+		sourceColumn: net_purchased_merchandise
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column purchased_order_amount
+		dataType: double
+		lineageTag: 18377958-efcd-4f4b-a42c-2e2513a69453
+		summarizeBy: sum
+		sourceColumn: purchased_order_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: 607ff59b-10cb-48d4-8cdc-5761d102e34a
+		summarizeBy: sum
+		sourceColumn: payment_transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column successful_transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: 1da46951-a1da-45b3-9c55-d91ca742f8b1
+		summarizeBy: sum
+		sourceColumn: successful_transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_transactions
+		dataType: int64
+		formatString: 0
+		lineageTag: bdb685d4-eff3-4d5a-a627-be25cc5c8525
+		summarizeBy: sum
+		sourceColumn: refund_transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_collected_amount
+		dataType: double
+		lineageTag: bc6ec500-e3c2-4c84-9ec9-c8905b910f01
+		summarizeBy: sum
+		sourceColumn: gross_collected_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column refunded_amount
+		dataType: double
+		lineageTag: f9d10f05-189a-4d72-b8c7-922c314c3b2b
+		summarizeBy: sum
+		sourceColumn: refunded_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_collected_amount
+		dataType: double
+		lineageTag: f13c614d-9f11-4f4a-bf57-c46d072ba24f
+		summarizeBy: sum
+		sourceColumn: net_collected_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_order_value
+		dataType: double
+		lineageTag: a4684dd5-b5af-4ec8-b369-f351182e94c5
+		summarizeBy: sum
+		sourceColumn: average_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cancellation_rate
+		dataType: double
+		lineageTag: 310989a7-7c1a-48f5-b9e3-213f3c315f2f
+		summarizeBy: sum
+		sourceColumn: cancellation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_refund_rate
+		dataType: double
+		lineageTag: 6cabe868-1560-4c4d-8b09-8ba587dd3cfd
+		summarizeBy: sum
+		sourceColumn: order_refund_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_rate
+		dataType: double
+		lineageTag: 7bd227ac-3e6d-4b21-9511-e821478a79f6
+		summarizeBy: sum
+		sourceColumn: discount_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition mart_daily_sales = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"commerceflow-analytics_Database" = Source{[Name="commerceflow-analytics",Kind="Database"]}[Data],
+				    commerceflow_analytics_Schema = #"commerceflow-analytics_Database"{[Name="commerceflow_analytics",Kind="Schema"]}[Data],
+				    mart_daily_sales_Table = commerceflow_analytics_Schema{[Name="mart_daily_sales",Kind="Table"]}[Data]
+				in
+				    mart_daily_sales_Table
+
+	annotation PBI_ResultType = Table

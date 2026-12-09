@@ -1,0 +1,243 @@
+table fact_order_items
+	lineageTag: dcf902d1-2fa2-4897-ba2e-bd5fbb54fe6f
+
+	/// Purchased merchandise net of refunds, excluding taxes and shipping.
+	measure 'Net Merchandise Sales' = SUM(fact_order_items[net_purchased_item_amount])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 3dd48c84-6e3c-5fd2-8c17-0b99b281dada
+
+	measure 'Purchased Units' = SUM(fact_order_items[purchased_quantity])
+		formatString: #,0
+		lineageTag: 34e7a314-7b7b-59c3-920a-6bd05c278f73
+
+	measure 'Purchased Merchandise' = SUM(fact_order_items[purchased_item_amount])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: d2d2157f-6246-5534-aa6a-36855a2cff5c
+
+	measure 'Refunded Merchandise' = SUM(fact_order_items[refunded_item_amount])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 24f12354-99fb-5a8d-8c93-327906f82283
+
+	measure 'Products Purchased' = CALCULATE(DISTINCTCOUNT(fact_order_items[product_id]), KEEPFILTERS(fact_order_items[is_purchase] = TRUE()))
+		formatString: #,0
+		lineageTag: e3d91caa-9124-5986-9b52-ac9ec940f60a
+
+	measure 'Merchandise Refund Rate' = DIVIDE([Refunded Merchandise], [Purchased Merchandise], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fd14aeee-0863-5d33-99f1-a9e5dcac265f
+
+	column order_item_id
+		dataType: string
+		lineageTag: ad754c4c-e2fa-47b1-ac97-6d506f3494bc
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 3e3497de-8bd5-46a0-a7ac-9af407887630
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 93885089-e48a-45b2-9ccc-42242a413115
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 23770ea1-aeaf-4bb1-91bb-5a7c3c33cbf1
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: aeddda9c-e46a-4d3d-85db-7685751de3b2
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6140d3a5-4a86-4aa4-9324-0bfb99fb2cf1
+		summarizeBy: none
+		sourceColumn: order_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 983906b9-cf85-4c36-b530-b0a4149f5dfe
+			defaultHierarchy: LocalDateTable_fa23b508-fc2f-4a8e-a8ba-af20f3e5e616.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 77a907a0-8958-40b6-a09f-dd9d243b990f
+		summarizeBy: none
+		sourceColumn: order_date
+
+		variation Variation
+			isDefault
+			relationship: 04c32ac1-19bb-4c55-8749-167d2580b194
+			defaultHierarchy: LocalDateTable_73242034-3530-48ac-bc2f-80e5f231edb7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_status
+		dataType: string
+		lineageTag: 97b1a6b5-db81-4373-b62c-d3b043b524ce
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 886ea6a5-6b78-4cec-b2e5-1819126867bf
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 27623a8e-fa58-483f-a533-537421e46a07
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_item_amount
+		dataType: double
+		lineageTag: 5c36f703-900e-49db-b4dd-0b334b4f6a70
+		summarizeBy: sum
+		sourceColumn: gross_item_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		lineageTag: 3b37be6c-ab12-4392-a75f-7ea48e5fdf24
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column line_total
+		dataType: double
+		lineageTag: 68029906-4129-4662-a4c0-b2814d2b957e
+		summarizeBy: sum
+		sourceColumn: line_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column line_item_count
+		dataType: int64
+		formatString: 0
+		lineageTag: c8796779-e338-4596-8533-e23f2229387b
+		summarizeBy: sum
+		sourceColumn: line_item_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_purchase
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: deaaedc2-3230-456e-8487-a461b06cf795
+		summarizeBy: none
+		sourceColumn: is_purchase
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_refunded
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ad524d83-5365-4113-a770-adb7aa5f3468
+		summarizeBy: none
+		sourceColumn: is_refunded
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_cancelled
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cd403e40-cfc5-4d8a-9a9a-cdb77dd8761a
+		summarizeBy: none
+		sourceColumn: is_cancelled
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchased_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f8821f6-e237-43a6-b271-47d36b7209f5
+		summarizeBy: sum
+		sourceColumn: purchased_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchased_item_amount
+		dataType: double
+		lineageTag: 78c7c4b6-53a6-44b5-a1a1-e563b6404de8
+		summarizeBy: sum
+		sourceColumn: purchased_item_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column refunded_item_amount
+		dataType: double
+		lineageTag: d8b20bec-e664-4fa6-a5f4-15248974427f
+		summarizeBy: sum
+		sourceColumn: refunded_item_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_purchased_item_amount
+		dataType: double
+		lineageTag: 3b438bb4-28d4-4699-a969-a2e3192707be
+		summarizeBy: sum
+		sourceColumn: net_purchased_item_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_order_items = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"commerceflow-analytics_Database" = Source{[Name="commerceflow-analytics",Kind="Database"]}[Data],
+				    commerceflow_analytics_Schema = #"commerceflow-analytics_Database"{[Name="commerceflow_analytics",Kind="Schema"]}[Data],
+				    fact_order_items_Table = commerceflow_analytics_Schema{[Name="fact_order_items",Kind="Table"]}[Data]
+				in
+				    fact_order_items_Table
+
+	annotation PBI_ResultType = Table

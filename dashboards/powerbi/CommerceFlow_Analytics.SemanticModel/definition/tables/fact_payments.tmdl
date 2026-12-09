@@ -1,0 +1,263 @@
+table fact_payments
+	lineageTag: a65fbe8b-c530-4e32-98d2-2b2517c22618
+
+	measure 'Payment Transactions' = SUM(fact_payments[transaction_count])
+		formatString: #,0
+		lineageTag: 3d4827e4-78cc-54e1-bdfe-38c14c10d55e
+
+	measure 'Successful Payments' = SUM(fact_payments[successful_transaction_count])
+		formatString: #,0
+		lineageTag: f5e2d311-029d-5bd1-87fc-41b6ac5bc882
+
+	measure 'Failed Payments' = SUM(fact_payments[failed_transaction_count])
+		formatString: #,0
+		lineageTag: f8584181-5a2c-59af-882f-148131801b30
+
+	measure 'Pending Payments' = SUM(fact_payments[pending_transaction_count])
+		formatString: #,0
+		lineageTag: 83a560f6-bfb2-5a30-9c0d-b8aa464b64b2
+
+	measure 'Refund Transactions' = SUM(fact_payments[refund_transaction_count])
+		formatString: #,0
+		lineageTag: f3c59872-5f96-5682-9f5f-2cbefe8c0f95
+
+	/// Attributed to the actual payment transaction date.
+	measure 'Payment Gross Collections' = SUM(fact_payments[gross_collected_amount])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 97220227-e6cb-5568-b4ab-1318e0e78261
+
+	/// Attributed to the actual payment transaction date.
+	measure 'Payment Refunds' = SUM(fact_payments[refunded_amount])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: aee5a773-1552-58b5-bbcb-b843b2ba6570
+
+	/// Attributed to the actual payment transaction date.
+	measure 'Payment Net Collections' = SUM(fact_payments[net_collected_amount])
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 1e900d94-8ccf-5f0f-a5c0-a7180bd59c9e
+
+	/// Successful divided by resolved attempts; excludes pending and refunds.
+	measure 'Payment Success Rate' = DIVIDE([Successful Payments], [Successful Payments] + [Failed Payments], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 416c778f-918c-5713-a8da-c53014d325f6
+
+	measure 'Payment Failure Rate' = DIVIDE([Failed Payments], [Successful Payments] + [Failed Payments], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 30b4fbbf-c54f-5082-884a-e3b087b7a784
+
+	measure 'Average Refund Amount' = DIVIDE([Payment Refunds], [Refund Transactions], 0)
+		formatString: $#,0.00;($#,0.00);$0.00
+		lineageTag: 100c4270-a577-58d4-8906-043e8654bde0
+
+	column payment_id
+		dataType: string
+		lineageTag: c1e99d7f-2434-4550-8993-b3e8dfce3409
+		summarizeBy: none
+		sourceColumn: payment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 89c89aec-fbbf-44da-b6ce-d065b2a6c78b
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 0b32476c-4958-4715-ad21-57c08455fb13
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: be6f83f0-654f-4568-b331-b0626a9c4bd4
+		summarizeBy: none
+		sourceColumn: payment_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 001584fe-3a64-48d6-ab4b-ea850ae73408
+		summarizeBy: none
+		sourceColumn: payment_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 458728fe-c053-458a-8d4d-83e90e6a0116
+			defaultHierarchy: LocalDateTable_e3285268-2b86-4ef3-a266-ba4c88b9475d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9b00a8b9-974b-41e9-a0c0-bce03fc28380
+		summarizeBy: none
+		sourceColumn: payment_date
+
+		variation Variation
+			isDefault
+			relationship: 971052c7-f7a5-4333-83c6-5e5b2524d382
+			defaultHierarchy: LocalDateTable_08279b16-3ee4-4b8c-990a-d0119692c860.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column payment_method
+		dataType: string
+		lineageTag: 3a511d5a-a701-4dcb-adeb-26618e271370
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_status
+		dataType: string
+		lineageTag: 35d1521f-8be6-4dc2-b2a1-ba8d11904798
+		summarizeBy: none
+		sourceColumn: payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_amount
+		dataType: double
+		lineageTag: b7232325-1d34-40c5-8f6d-3f93e6290100
+		summarizeBy: sum
+		sourceColumn: transaction_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_collected_amount
+		dataType: double
+		lineageTag: 0a06f4a8-38f9-42db-8f44-bb6538ab35a5
+		summarizeBy: sum
+		sourceColumn: gross_collected_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column refunded_amount
+		dataType: double
+		lineageTag: 86e58ce4-d586-47dd-87c0-e0121939e12a
+		summarizeBy: sum
+		sourceColumn: refunded_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_collected_amount
+		dataType: double
+		lineageTag: 19e8d51b-af41-4204-b97f-bd8a527720fe
+		summarizeBy: sum
+		sourceColumn: net_collected_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_successful
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c9f06783-9d53-4c65-8227-60ee0d0d0711
+		summarizeBy: none
+		sourceColumn: is_successful
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_refund
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2acecd90-7088-4ce0-a10d-9001fcf0c04d
+		summarizeBy: none
+		sourceColumn: is_refund
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_failed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c3a6d4f1-4023-4e9d-90aa-0d90361f78f6
+		summarizeBy: none
+		sourceColumn: is_failed
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_pending
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aa002ba3-8c2c-46ac-9784-3e96444297be
+		summarizeBy: none
+		sourceColumn: is_pending
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e11e07d-acd8-424a-9e13-ccec1c419a2c
+		summarizeBy: sum
+		sourceColumn: transaction_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column successful_transaction_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 9304fe60-c80c-47d9-8680-f84d80bd7e2f
+		summarizeBy: sum
+		sourceColumn: successful_transaction_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_transaction_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c9e422f-2699-48bd-b261-da840f8649f8
+		summarizeBy: sum
+		sourceColumn: refund_transaction_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column failed_transaction_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d3d46777-7198-4b28-8636-1e477bc83382
+		summarizeBy: sum
+		sourceColumn: failed_transaction_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column pending_transaction_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 1818ba86-2a45-4610-b65f-cfd60e19796b
+		summarizeBy: sum
+		sourceColumn: pending_transaction_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_payments = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"commerceflow-analytics_Database" = Source{[Name="commerceflow-analytics",Kind="Database"]}[Data],
+				    commerceflow_analytics_Schema = #"commerceflow-analytics_Database"{[Name="commerceflow_analytics",Kind="Schema"]}[Data],
+				    fact_payments_Table = commerceflow_analytics_Schema{[Name="fact_payments",Kind="Table"]}[Data]
+				in
+				    fact_payments_Table
+
+	annotation PBI_ResultType = Table
