@@ -71,24 +71,24 @@ jobs:
         run: |
           docker run --rm -i \
             --network none \
-            --entrypoint python \
+            --entrypoint bash \
             -e AIRFLOW__CORE__LOAD_EXAMPLES=false \
             -e PYTHONPATH=/opt/commerceflow \
             -v "$PWD/dags:/opt/airflow/dags:ro" \
             -v "$PWD/src:/opt/commerceflow/src:ro" \
-            commerceflow-airflow:ci - \
+            commerceflow-airflow:ci -c 'airflow db migrate && python -' \
             < tests/test_airflow_dag.py
 
       - name: Test incremental DAG
         run: |
           docker run --rm -i \
             --network none \
-            --entrypoint python \
+            --entrypoint bash \
             -e AIRFLOW__CORE__LOAD_EXAMPLES=false \
             -e PYTHONPATH=/opt/commerceflow \
             -v "$PWD/dags:/opt/airflow/dags:ro" \
             -v "$PWD/src:/opt/commerceflow/src:ro" \
-            commerceflow-airflow:ci - \
+            commerceflow-airflow:ci -c 'airflow db migrate && python -' \
             < tests/test_incremental_airflow_dag.py
 
       - name: Create offline dbt profile
