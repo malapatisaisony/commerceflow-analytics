@@ -1,0 +1,187 @@
+name: CommerceFlow CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-tests:
+    name: Python regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configure Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+
+      - name: Generate synthetic datasets
+        run: |
+          python src/generate_data.py
+          python src/generate_payments.py
+          python src/generate_events.py
+
+      - name: Validate source ingestion
+        run: python -m src.run_ingestion --batch-size 1000
+
+      - name: Run Python regression tests
+        run: python -m unittest discover -s tests -v
+
+  airflow-dbt-tests:
+    name: Docker, Airflow and dbt validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build Airflow Docker image
+        run: |
+          docker build \
+            -f docker/Dockerfile.airflow \
+            -t commerceflow-airflow:ci .
+
+      - name: Test full-refresh DAG
+        run: |
+          docker run --rm -i \
+            --network none \
+            --entrypoint python \
+            -e AIRFLOW__CORE__LOAD_EXAMPLES=false \
+            -e PYTHONPATH=/opt/commerceflow \
+            -v "$PWD/dags:/opt/airflow/dags:ro" \
+            -v "$PWD/src:/opt/commerceflow/src:ro" \
+            commerceflow-airflow:ci - \
+            < tests/test_airflow_dag.py
+
+      - name: Test incremental DAG
+        run: |
+          docker run --rm -i \
+            --network none \
+            --entrypoint python \
+            -e AIRFLOW__CORE__LOAD_EXAMPLES=false \
+            -e PYTHONPATH=/opt/commerceflow \
+            -v "$PWD/dags:/opt/airflow/dags:ro" \
+            -v "$PWD/src:/opt/commerceflow/src:ro" \
+            commerceflow-airflow:ci - \
+            < tests/test_incremental_airflow_dag.py
+
+      - name: Create offline dbt profile
+        run: |
+          mkdir -p "$RUNNER_TEMP/dbt-ci"
+
+          cat > "$RUNNER_TEMP/dbt-ci/profiles.yml" <<'EOF'
+          commerceflow_analytics:
+            target: ci
+            outputs:
+              ci:
+                type: bigquery
+                method: oauth
+                project: commerceflow-ci-placeholder
+                dataset: commerceflow_analytics
+                location: US
+                threads: 2
+                priority: interactive
+                maximum_bytes_billed: 1000000000
+          EOF
+
+      - name: Validate dbt project
+        run: |
+          docker run --rm \
+            --network none \
+            --entrypoint /home/airflow/dbt-venv/bin/dbt \
+            -e DBT_SEND_ANONYMOUS_USAGE_STATS=false \
+            -e DBT_TARGET_PATH=/tmp/dbt-target \
+            -e DBT_LOG_PATH=/tmp/dbt-logs \
+            -v "$PWD/dbt:/opt/commerceflow/dbt:ro" \
+            -v "$RUNNER_TEMP/dbt-ci:/tmp/dbt-ci:ro" \
+            commerceflow-airflow:ci \
+            parse \
+            --project-dir /opt/commerceflow/dbt \
+            --profiles-dir /tmp/dbt-ci \
+            --no-partial-parse
+
+  repository-validation:
+    name: Power BI and repository validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Validate Power BI project
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("dashboards/powerbi")
+          report = root / "CommerceFlow_Analytics.Report"
+          model = root / "CommerceFlow_Analytics.SemanticModel"
+
+          required = [
+              root / "CommerceFlow_Analytics.pbip",
+              report / "definition.pbir",
+              model / "definition.pbism",
+              model / "definition/model.tmdl",
+              model / "definition/relationships.tmdl",
+              root / "validation/Validate_Baseline.dax",
+          ]
+
+          for path in required:
+              assert path.is_file(), f"Missing file: {path}"
+
+          json_files = [
+              path for path in root.rglob("*")
+              if path.is_file()
+              and path.suffix in {".json", ".pbip", ".pbir", ".pbism"}
+          ]
+
+          for path in json_files:
+              json.loads(path.read_text(encoding="utf-8-sig"))
+
+          pages = list(report.rglob("page.json"))
+          visuals = list(report.rglob("visual.json"))
+
+          assert len(pages) == 5, f"Expected 5 pages, found {len(pages)}"
+          assert len(visuals) == 63, f"Expected 63 visuals, found {len(visuals)}"
+
+          for path in root.rglob("*"):
+              assert ".pbi" not in path.parts, f"Local cache: {path}"
+              assert path.suffix.lower() not in {
+                  ".pbix", ".abf", ".zip"
+              }, f"Unexpected binary backup: {path}"
+
+          print(f"Validated {len(json_files)} JSON definitions")
+          print(f"Report pages: {len(pages)}")
+          print(f"Report visuals: {len(visuals)}")
+          print("Power BI static validation PASSED")
+          PY
