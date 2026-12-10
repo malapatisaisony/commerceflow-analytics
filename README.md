@@ -1,6 +1,8 @@
 
 # CommerceFlow Analytics
 
+[![CommerceFlow CI](https://github.com/malapatisaisony/commerceflow-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/malapatisaisony/commerceflow-analytics/actions/workflows/ci.yml)
+
 A production-style data engineering portfolio project using Python, Google BigQuery, Apache Airflow, dbt and Docker.
 
 CommerceFlow simulates an e-commerce platform, from validated source ingestion to dimensional analytics and an incremental customer-history pilot.
@@ -24,12 +26,16 @@ CommerceFlow simulates an e-commerce platform, from validated source ingestion t
 | Python automated tests | 69 |
 | Airflow automated tests | 16 |
 | dbt data quality tests | 145 |
-| Total verified automated tests | 230 |
+| Power BI report pages | 5 |
+| DAX measures | 43 |
+| Power BI visual elements | 63 |
+| DAX baseline validation checks | 43 |
+| Total verified tests and validation checks | 273 |
 | Integrated dbt build | 167/167 passed |
 
 Development uses BigQuery Sandbox and local Docker infrastructure, targeting zero paid cloud infrastructure.
 
-Power BI dashboards and CI/CD remain planned.
+Power BI dashboards and GitHub Actions continuous integration are implemented and verified.
 
 ## Architecture
 
@@ -43,7 +49,8 @@ flowchart TD
     E --> G[Three Dimensions and Four Facts]
     F --> G
     G --> H[Five Analytics Marts]
-    H -. Planned .-> I[Power BI]
+    H --> I[Power BI Analytics]
+    G --> I
     J[Daily Airflow DAG] -. Orchestrates .-> A
     J -. Orchestrates .-> C
     J -. dbt build .-> E
@@ -82,11 +89,11 @@ The architecture diagram is simplified. Actual dbt model dependencies are availa
 | unittest | Python and Airflow automated testing |
 | Git and GitHub | Version control |
 
-### Planned Technologies
+### Analytics and Automation
 
-- Power BI
+- Power BI Desktop
 - DAX
-- GitHub Actions CI/CD
+- GitHub Actions continuous integration
 
 ## Source Datasets
 
@@ -1207,10 +1214,16 @@ BigQuery unit tests use mock objects and temporary files. Actual cloud execution
 commerceflow-analytics/
 |-- .github/
 |   `-- workflows/
+|       `-- ci.yml
 |-- dags/
 |   |-- commerceflow_pipeline.py
 |   `-- commerceflow_incremental_pipeline.py
 |-- dashboards/
+|   `-- powerbi/
+|       |-- CommerceFlow_Analytics.pbip
+|       |-- CommerceFlow_Analytics.Report/
+|       |-- CommerceFlow_Analytics.SemanticModel/
+|       `-- validation/
 |-- data/
 |-- dbt/
 |   |-- models/
@@ -2020,7 +2033,120 @@ A production implementation would require evaluating:
 - Source freshness monitoring is not yet implemented.
 - Historical customer value is not predictive CLV.
 - Business metrics are derived from synthetic data.
-- Power BI dashboards are not yet implemented.
+- Power BI reports use Import mode and require authorized BigQuery access for data refresh.
+- Continuous integration is credential-free; automated cloud deployment is outside the current scope.
+
+## Power BI Analytics
+
+The reporting layer connects to BigQuery using Import mode.
+
+### Reporting Model
+
+- Twelve warehouse reporting tables.
+- Three dimensions, four facts and five analytics marts.
+- Nine active business-model relationships.
+- Single-direction dimensional filtering.
+- Dedicated calendar dimension.
+- 43 DAX measures.
+- 63 report visual elements.
+- Interactive year filtering.
+
+### Dashboard Pages
+
+| Page | Analytical Purpose |
+|---|---|
+| Executive Overview | Revenue, orders, customers and refunds |
+| Sales and Product Analytics | Sales trends and product performance |
+| Customer Analytics | Customer engagement and repeat purchasing |
+| Payment Performance | Payment reliability and refunds |
+| Conversion Funnel | Session progression and purchase conversion |
+
+### Verified Dashboard Metrics
+
+| Metric | Baseline |
+|---|---:|
+| Gross collections | $2,705,461.27 |
+| Refunds | $666,253.85 |
+| Net collections | $2,039,207.42 |
+| Purchased orders | 2,001 |
+| Purchasing customers | 871 |
+| Repeat customers | 593 |
+| Payment success rate | 80.17% |
+| Session conversion rate | 40.02% |
+
+All metrics represent synthetic business data.
+
+### Dashboard Screenshots
+
+#### Executive Overview
+
+![Executive Overview](docs/screenshots/01_executive_overview.png)
+
+#### Sales and Product Analytics
+
+![Sales and Product Analytics](docs/screenshots/02_sales_product.png)
+
+#### Customer Analytics
+
+![Customer Analytics](docs/screenshots/03_customer_analytics.png)
+
+#### Payment Performance
+
+![Payment Performance](docs/screenshots/04_payment_performance.png)
+
+#### Conversion Funnel
+
+![Conversion Funnel](docs/screenshots/05_conversion_funnel.png)
+
+### Open the Power BI Project
+
+Open [CommerceFlow_Analytics.pbip](dashboards/powerbi/CommerceFlow_Analytics.pbip)
+using Power BI Desktop with Power BI Project support enabled.
+
+Authorize the BigQuery connection and refresh the reporting tables.
+The required warehouse models must already exist.
+
+Local data caches and PBIX backup files are excluded from Git.
+
+The [baseline DAX validation query](dashboards/powerbi/validation/Validate_Baseline.dax)
+can be executed using DAX Query View.
+
+Verified baseline result: **43 of 43 checks passed**.
+
+## Continuous Integration
+
+GitHub Actions automatically executes on pushes and pull requests to
+main and supports manual execution.
+
+The workflow contains three independent jobs:
+
+| Job | Coverage |
+|---|---|
+| Python regression tests | Synthetic data generation, ingestion and Python tests |
+| Docker, Airflow and dbt | Image build, metadata initialization, 16 DAG tests and offline dbt parsing |
+| Power BI and repository validation | JSON definitions, report structure and prohibited cache checks |
+
+All three jobs passed in the
+[verified CI execution](https://github.com/malapatisaisony/commerceflow-analytics/actions/runs/48437126203).
+
+The CI workflow does not require Google Cloud credentials or execute
+warehouse load jobs.
+
+Live BigQuery execution, 145 dbt data tests and 43 DAX baseline checks
+were verified separately.
+
+### Overall Validation Results
+
+| Validation Suite | Passed |
+|---|---:|
+| Python tests | 69 |
+| Airflow DAG tests | 16 |
+| dbt data quality tests | 145 |
+| DAX baseline checks | 43 |
+| **Total** | **273** |
+
+These results represent separate verified executions, not 273 tests
+executed within a single CI run.
 
 ## Implementation Roadmap
 
@@ -2122,25 +2248,25 @@ A production implementation would require evaluating:
 - [x] Customer analytics marts
 - [x] Payment analytics marts
 - [x] Conversion funnel analytics marts
-- [ ] Power BI connectivity
-- [ ] Dimensional reporting model
-- [ ] DAX measures
-- [ ] Executive dashboard
-- [ ] Sales and product dashboard
-- [ ] Customer analytics dashboard
-- [ ] Payment performance dashboard
-- [ ] Conversion funnel dashboard
-- [ ] Dashboard validation
+- [x] Power BI connectivity
+- [x] Dimensional reporting model
+- [x] DAX measures
+- [x] Executive dashboard
+- [x] Sales and product dashboard
+- [x] Customer analytics dashboard
+- [x] Payment performance dashboard
+- [x] Conversion funnel dashboard
+- [x] Dashboard validation
 
 ### Phase 9: CI/CD and Final Documentation
 
-- [ ] GitHub Actions CI/CD
-- [ ] Automated repository checks
-- [ ] Environment-based configuration
-- [ ] Final architecture documentation
-- [ ] Reproducibility verification
-- [ ] Project screenshots
-- [ ] Final project demonstration
+- [x] GitHub Actions CI/CD
+- [x] Automated repository checks
+- [ ] Generalized environment-based configuration (future enhancement)
+- [x] Final architecture documentation
+- [x] Reproducibility verification
+- [x] Project screenshots
+- [x] Final project demonstration
 
 ### Future Enhancements
 
@@ -2175,7 +2301,7 @@ The incremental Airflow DAG successfully executed all three tasks and preserved 
 
 Interactive dbt documentation and data lineage are available.
 
-The next development phase focuses on Power BI dashboard development, analytical data modeling, DAX measures and business KPI visualization.
+Power BI reporting and continuous integration are implemented. The project includes five interactive report pages, 43 DAX measures and 43 successful baseline validation checks. All three GitHub Actions CI jobs have passed.
 
 ## Author
 
