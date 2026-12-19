@@ -13,3 +13,21 @@ sources:
             data_tests: [not_null]
           - name: batch_id
             data_tests: [not_null]
+      - name: customers_history_analytics
+        description: Isolated V2 history seeded with the original V1 customer baseline.
+        columns:
+          - name: customer_id
+            data_tests: [not_null]
+          - name: updated_at
+            data_tests: [not_null]
+          - name: batch_id
+            data_tests: [not_null]
+  - name: v1_analytics
+    database: commerceflow-analytics
+    schema: commerceflow_analytics
+    tables:
+      - name: fact_orders
+        description: Original curated V1 order fact, read-only.
+        columns:
+          - name: order_id
+            data_tests: [not_null, unique]

@@ -6,6 +6,7 @@ import re
 
 DATASET = "commerceflow_incremental_v2"
 TABLE = "customers_history"
+ANALYTICS_TABLE = "customers_history_analytics"
 MAX_BYTES_BILLED = 1_000_000_000
 CUSTOMER_FIELDS = ("customer_id", "first_name", "last_name", "email", "signup_date",
                    "country", "state", "customer_segment", "updated_at")
@@ -19,13 +20,15 @@ class BigQueryHistory:
     Assumes a dedicated table and a single writer; no cross-machine locking.
     """
 
-    def __init__(self, client, project: str):
+    def __init__(self, client, project: str, table_name: str = TABLE):
         from google.cloud import bigquery
         if not re.fullmatch(r"[a-z][a-z0-9-]{4,28}[a-z0-9]", project):
             raise ValueError("Expected a Google Cloud project ID")
+        if table_name not in {TABLE, ANALYTICS_TABLE}:
+            raise ValueError("Expected an allow-listed V2 history table")
         self.bq = bigquery
         self.client = client
-        self.table_id = f"{project}.{DATASET}.{TABLE}"
+        self.table_id = f"{project}.{DATASET}.{table_name}"
         self.project = project
         table = client.get_table(self.table_id)
         expected = dict(zip(CUSTOMER_FIELDS + ("batch_id",), FIELD_TYPES + ("STRING",)))
