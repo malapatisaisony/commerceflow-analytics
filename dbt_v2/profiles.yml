@@ -1,0 +1,14 @@
+# Credential-free profile. Authentication uses existing application default credentials.
+commerceflow_analytics_v2:
+  target: sandbox
+  outputs:
+    sandbox:
+      type: bigquery
+      method: oauth
+      project: commerceflow-analytics
+      dataset: commerceflow_incremental_v2
+      location: US
+      threads: 1
+      priority: interactive
+      maximum_bytes_billed: 1000000000
+      job_execution_timeout_seconds: 120

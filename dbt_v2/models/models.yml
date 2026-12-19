@@ -1,0 +1,42 @@
+version: 2
+models:
+  - name: dim_customers_scd2_v2
+    description: One row per accepted customer version, using half-open validity intervals.
+    columns:
+      - name: customer_version_key
+        data_tests: [not_null, unique]
+      - name: customer_id
+        data_tests: [not_null]
+      - name: valid_from
+        data_tests: [not_null]
+      - name: is_current
+        data_tests: [not_null]
+  - name: dim_customers_current_v2
+    description: Latest accepted version for each customer.
+    columns:
+      - name: customer_id
+        data_tests: [not_null, unique]
+      - name: customer_version_key
+        data_tests: [not_null, unique]
+  - name: demo_orders_v2
+    description: Eight synthetic order events for validating point-in-time joins.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests: [not_null]
+      - name: order_amount
+        data_tests: [not_null]
+  - name: fact_orders_customer_asof_v2
+    description: One row per fixture order, preserving unmatched orders.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: order_amount
+        data_tests: [not_null]
+      - name: customer_match_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['MATCHED', 'UNMATCHED']

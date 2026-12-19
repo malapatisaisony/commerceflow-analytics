@@ -1,0 +1,15 @@
+version: 2
+sources:
+  - name: v2_history
+    database: commerceflow-analytics
+    schema: commerceflow_incremental_v2
+    tables:
+      - name: customers_history
+        description: Append-only customer versions from the V2 validation runner.
+        columns:
+          - name: customer_id
+            data_tests: [not_null]
+          - name: updated_at
+            data_tests: [not_null]
+          - name: batch_id
+            data_tests: [not_null]
