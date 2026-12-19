@@ -1,0 +1,31 @@
+version: 2
+models:
+  - name: int_customer_purchase_month_v2
+    description: Distinct purchaser-month activity with first observed purchase month.
+    columns:
+      - name: customer_id
+        data_tests: [not_null]
+      - name: purchase_month
+        data_tests: [not_null]
+      - name: cohort_month
+        data_tests: [not_null]
+  - name: mart_customer_cohort_retention_v2
+    description: Complete-month purchase cohort retention, zero-filled through month 12.
+    columns:
+      - name: cohort_month
+        data_tests: [not_null]
+      - name: month_offset
+        data_tests: [not_null]
+      - name: cohort_size
+        data_tests: [not_null]
+      - name: retention_rate
+        data_tests: [not_null]
+  - name: mart_monthly_purchase_retention_v2
+    description: Monthly new, returning and consecutive-month retained purchasers.
+    columns:
+      - name: month
+        data_tests: [unique, not_null]
+      - name: active_customers
+        data_tests: [not_null]
+      - name: previous_active_customers
+        data_tests: [not_null]

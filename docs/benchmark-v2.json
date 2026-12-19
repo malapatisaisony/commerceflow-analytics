@@ -1,0 +1,19 @@
+{
+  "append_calls": 12,
+  "baseline_customers": 100000,
+  "batch_count": 14,
+  "distinct_customers": 105000,
+  "exact_replay_seconds": 1.425,
+  "history_versions": 115000,
+  "initial_run_seconds": 6.362,
+  "initial_versions_per_second": 18075.1,
+  "inserted_customers": 5000,
+  "manifest_bytes": 29630464,
+  "operating_system": "Windows",
+  "python_version": "3.11.9",
+  "replay_append_calls": 0,
+  "scope": "Local Python runner and SQLite manifest; in-memory indexed warehouse, not BigQuery",
+  "stale_input_rows": 10000,
+  "unchanged_input_rows": 10000,
+  "updated_customers": 10000
+}
