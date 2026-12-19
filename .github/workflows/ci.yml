@@ -2,7 +2,7 @@ name: CommerceFlow CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, v2-development]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -126,6 +126,33 @@ jobs:
             --profiles-dir /tmp/dbt-ci \
             --no-partial-parse
 
+      - name: Test V2 offline quality gate DAG
+        run: |
+          docker run --rm -i \
+            --network none \
+            --entrypoint bash \
+            -e AIRFLOW__CORE__LOAD_EXAMPLES=false \
+            -e PYTHONPATH=/opt/commerceflow \
+            -v "$PWD/dags:/opt/airflow/dags:ro" \
+            -v "$PWD/src:/opt/commerceflow/src:ro" \
+            commerceflow-airflow:ci -c 'airflow db migrate && python -' \
+            < tests/test_v2_airflow_dag.py
+
+      - name: Parse V2 dbt project without warehouse access
+        run: |
+          docker run --rm \
+            --network none \
+            --entrypoint /home/airflow/dbt-venv/bin/dbt \
+            -e DBT_SEND_ANONYMOUS_USAGE_STATS=false \
+            -e DBT_TARGET_PATH=/tmp/dbt-v2-target \
+            -e DBT_LOG_PATH=/tmp/dbt-v2-logs \
+            -v "$PWD/dbt_v2:/opt/commerceflow/dbt_v2:ro" \
+            commerceflow-airflow:ci \
+            parse \
+            --project-dir /opt/commerceflow/dbt_v2 \
+            --profiles-dir /opt/commerceflow/dbt_v2 \
+            --no-partial-parse
+
   repository-validation:
     name: Power BI and repository validation
     runs-on: ubuntu-latest
@@ -185,3 +212,6 @@ jobs:
           print(f"Report visuals: {len(visuals)}")
           print("Power BI static validation PASSED")
           PY
+
+      - name: Validate V2 publication artifacts
+        run: python -m src.validate_portfolio_v2

@@ -1,0 +1,49 @@
+{
+  "completed_at": "2026-12-19T22:24:50.634086+00:00",
+  "dbt_data_tests": 79,
+  "dbt_view_models": 12,
+  "scope": "Guarded host V2 sandbox validation; not a production deployment",
+  "stages": [
+    {
+      "duration_seconds": 29.222,
+      "name": "customer_demo",
+      "status": "PASS"
+    },
+    {
+      "duration_seconds": 27.714,
+      "name": "customer_analytics",
+      "status": "PASS"
+    },
+    {
+      "duration_seconds": 32.468,
+      "name": "order_backfill",
+      "status": "PASS"
+    },
+    {
+      "duration_seconds": 12.29,
+      "name": "inventory_api",
+      "status": "PASS"
+    },
+    {
+      "duration_seconds": 14.332,
+      "name": "source_freshness",
+      "status": "PASS"
+    },
+    {
+      "duration_seconds": 192.029,
+      "name": "dbt_build",
+      "status": "PASS"
+    },
+    {
+      "duration_seconds": 10.57,
+      "name": "event_time_reconciliation",
+      "status": "PASS"
+    },
+    {
+      "duration_seconds": 14.707,
+      "name": "cohort_reconciliation",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}
