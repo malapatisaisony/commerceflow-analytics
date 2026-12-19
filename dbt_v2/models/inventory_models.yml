@@ -1,0 +1,21 @@
+version: 2
+models:
+  - name: stg_inventory_api_v2
+    description: Latest immutable inventory API snapshot per product.
+    columns:
+      - name: product_id
+        data_tests: [not_null, unique]
+      - name: available_quantity
+        data_tests: [not_null]
+  - name: mart_product_inventory_v2
+    description: Existing product catalog enriched with current synthetic API inventory.
+    columns:
+      - name: product_id
+        data_tests: [not_null, unique]
+      - name: available_quantity
+        data_tests: [not_null]
+      - name: inventory_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['OUT_OF_STOCK', 'IN_STOCK']
