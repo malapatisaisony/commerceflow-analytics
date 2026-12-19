@@ -4,8 +4,8 @@ This command is opt-in and is not a general production ingestion CLI. It uses th
 
 ## Preconditions
 
-- Use the existing `commerceflow-analytics` Google Cloud project, US BigQuery sandbox, application default credentials and existing Python environment. Keep billing disabled and unlinked throughout the run.
-- An authenticated read-only Cloud Billing API request must confirm the exact project ID, disabled billing and no linked account before any BigQuery operations. If verification fails or is unavailable, execution stops. Do not enable billing to get past this check.
+- Use the existing `commerceflow-analytics` Google Cloud project, US BigQuery sandbox, authenticated Google Cloud CLI, application default credentials and existing Python environment. Keep billing disabled and unlinked throughout the run.
+- An authenticated read-only Google Cloud CLI billing check must confirm the exact project ID, disabled billing and no linked account before any BigQuery operations. The CLI may use a different authenticated user than application default credentials; both operations explicitly target the same project. If verification fails or is unavailable, execution stops. Do not enable billing to get past this check.
 - Use one process and one writer against the dedicated dataset. Only reuse resources labeled `commerceflow=v2-validation`. No automatic truncation, deletion or overwrite occurs. The adapter verifies the full required schema and table incarnation.
 - Sandbox objects expire. The table is created with a 59-day expiration and the dataset has a 60-day default. Preserve `data/v2_live_validation/` (ignored by Git), including the input CSV bytes and SQLite manifest. If the table or dataset disappears while metadata exists, execution stops rather than recreating it.
 

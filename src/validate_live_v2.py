@@ -2,6 +2,9 @@
 import argparse
 import csv
 import io
+import json
+import shutil
+import subprocess
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -26,13 +29,20 @@ def require_unlinked_billing(info):
     print("PASS: target project billing disabled and no billing account linked")
 
 
-def check_billing(credentials):
-    from google.auth.transport.requests import AuthorizedSession
-    url = f"https://cloudbilling.googleapis.com/v1/projects/{PROJECT}/billingInfo"
-    with AuthorizedSession(credentials) as session:
-        response = session.get(url, timeout=30)
-        response.raise_for_status()
-        require_unlinked_billing(response.json())
+def check_billing():
+    """Use the active gcloud CLI account for a fresh project-level billing check."""
+    gcloud = shutil.which("gcloud") or shutil.which("gcloud.cmd")
+    if not gcloud:
+        raise RuntimeError("Google Cloud CLI not found. No BigQuery writes allowed.")
+    result = subprocess.run(
+        [gcloud, "billing", "projects", "describe", PROJECT, "--quiet",
+         "--format=json"],
+        check=True, capture_output=True, text=True, timeout=60,
+    )
+    info = json.loads(result.stdout)
+    if not isinstance(info, dict):
+        raise RuntimeError("Unexpected billing response. No BigQuery writes allowed.")
+    require_unlinked_billing(info)
 
 
 def row(key, timestamp, segment="new"):
@@ -185,15 +195,15 @@ def main():
     parser.add_argument("--live", action="store_true", help="explicitly authorize sandbox-only BigQuery writes")
     if not parser.parse_args().live:
         parser.error("Live execution requires --live; no warehouse calls made.")
-    # Same project and credentials for billing check and warehouse jobs.
+    # The CLI checks the project billing status; ADC authenticates warehouse jobs.
     import google.auth
     from google.cloud import bigquery
     from google.api_core.exceptions import Conflict, NotFound
 
+    check_billing()
     credentials, _ = google.auth.default(
         scopes=["https://www.googleapis.com/auth/cloud-platform"], quota_project_id=PROJECT
     )
-    check_billing(credentials)
     print("Preparing five deterministic synthetic CSV batches")
     batches = prepare_batches(ROOT)
     manifest_path = ROOT / "manifest.sqlite3"

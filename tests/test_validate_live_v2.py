@@ -1,13 +1,14 @@
 import unittest
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 from types import SimpleNamespace
 
 from src.incremental_manifest_v2 import BatchManifest
 from src.validate_live_v2 import (
     EXPECTED, MARKER, PROJECT, prepare_batches, require_unlinked_billing,
-    ensure_target, verify_run,
+    ensure_target, verify_run, check_billing,
 )
 from test_incremental_runner_v2 import FakeWarehouse
 
@@ -37,6 +38,33 @@ class TestSandboxValidation(unittest.TestCase):
         ):
             with self.subTest(info=info), self.assertRaises(RuntimeError):
                 require_unlinked_billing(info)
+
+    @patch("src.validate_live_v2.subprocess.run")
+    @patch("src.validate_live_v2.shutil.which", return_value="gcloud")
+    def test_cli_billing_success(self, which, run):
+        run.return_value.stdout = '{"projectId":"commerceflow-analytics","billingEnabled":false,"billingAccountName":""}'
+        check_billing()
+        self.assertEqual(run.call_args.args[0][:5],
+                         ["gcloud", "billing", "projects", "describe", PROJECT])
+        self.assertTrue(run.call_args.kwargs["check"])
+
+    @patch("src.validate_live_v2.subprocess.run")
+    @patch("src.validate_live_v2.shutil.which", return_value="gcloud")
+    def test_cli_billing_bad_response(self, which, run):
+        for stdout in ("not JSON", "[]", '{"projectId":"commerceflow-analytics","billingEnabled":true}'):
+            run.return_value.stdout = stdout
+            with self.subTest(stdout=stdout), self.assertRaises((ValueError, RuntimeError)):
+                check_billing()
+        run.side_effect = subprocess.CalledProcessError(1, ["gcloud"])
+        with self.assertRaises(subprocess.CalledProcessError):
+            check_billing()
+
+    @patch("src.validate_live_v2.subprocess.run")
+    @patch("src.validate_live_v2.shutil.which", return_value=None)
+    def test_cli_billing_unavailable(self, which, run):
+        with self.assertRaisesRegex(RuntimeError, "not found"):
+            check_billing()
+        run.assert_not_called()
 
     def test_immutable_fixtures(self):
         batches = prepare_batches(self.root)
